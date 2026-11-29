@@ -1,14 +1,369 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="id" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rahma Hidayanti Website</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rahma Hidayanti | Portofolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ffc72c;outline-offset:2px}
+    @keyframes jalanTeks {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-ticker {
+      display: flex;
+      width: max-content;
+      animation: jalanTeks 22s linear infinite;
+    }
+    .animate-ticker:hover {
+      animation-play-state: paused;
+    }
+  </style>
 </head>
+<body class="font-[Poppins,sans-serif] text-[#1f2f4c] bg-white">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:px-4 focus:py-2 focus:rounded">Lewati ke konten</a>
 
-<body>
-    <h1>Welcome to Rahma Hidayanti</h1>
+  <!-- HEADER: dua tingkat (logo + utilitas, lalu menu) -->
+  <header class="sticky top-0 z-50 bg-white shadow-sm">
+    <div class="mx-auto max-w-[1140px] px-4 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2" aria-label="Beranda">
+        <img src="images/logo.png" alt="Logo Rahma Hidayanti" class="h-9 w-auto">
+        <span class="text-xl font-bold text-[#1a9ad7]">Rahma</span>
+      </a>
+      <div class="hidden lg:flex items-center gap-4 text-sm">
+        <a href="#contact" class="flex items-center gap-2 rounded-full bg-[#e6f4fc] px-4 py-1.5 text-xs font-medium text-[#1a9ad7] hover:bg-[#cfeafa]">📣 Unduh CV</a>
+        <span class="h-5 w-px bg-gray-300" aria-hidden="true"></span>
+        <a href="#contact" class="flex items-center gap-2 hover:text-[#1a9ad7]">📍 Samarinda</a>
+        <div class="relative group">
+          <button class="rounded-full border px-3 py-1 font-medium">ID ▾</button>
+          <ul class="absolute right-0 hidden group-hover:block group-focus-within:block w-20 rounded-xl bg-white p-1 shadow-xl">
+            <li><a href="#" class="block rounded px-3 py-1 hover:bg-[#e6f4fc]">ID</a></li>
+            <li><a href="#" class="block rounded px-3 py-1 hover:bg-[#e6f4fc]">EN</a></li>
+          </ul>
+        </div>
+      </div>
+      <details class="lg:hidden relative">
+        <summary class="list-none cursor-pointer rounded-lg border px-3 py-2 text-sm font-medium">☰ Menu</summary>
+        <nav aria-label="Navigasi mobile" class="absolute right-0 mt-2 w-60 rounded-xl bg-white p-2 shadow-xl">
+          <a href="#projects" class="block rounded-lg px-3 py-2 hover:bg-[#e6f4fc]">Proyek</a>
+          <a href="#experience" class="block rounded-lg px-3 py-2 hover:bg-[#e6f4fc]">Pengalaman</a>
+          <a href="#portfolio" class="block rounded-lg px-3 py-2 hover:bg-[#e6f4fc]">Hasil Kerja</a>
+          <a href="#about" class="block rounded-lg px-3 py-2 hover:bg-[#e6f4fc]">Tentang</a>
+          <a href="#skills" class="block rounded-lg px-3 py-2 hover:bg-[#e6f4fc]">Keahlian</a>
+          <a href="#contact" class="block rounded-lg px-3 py-2 hover:bg-[#e6f4fc]">Kontak</a>
+        </nav>
+      </details>
+    </div>
+    <nav aria-label="Navigasi utama" class="hidden lg:block border-t border-gray-800 bg-white">
+      <ul class="mx-auto max-w-[1140px] px-4 flex text-xs font-medium">
+        <li class="relative group">
+          <a href="#about" class="block px-4 py-3 hover:text-[#1a9ad7] group-hover:bg-[#e6f4fc]">Tentang ▾</a>
+          <ul class="absolute left-0 top-full hidden group-hover:block group-focus-within:block w-52 rounded-b-xl bg-white p-2 shadow-xl">
+            <li><a href="#about" class="block rounded-lg px-3 py-2 hover:bg-[#e6f4fc]">Profil</a></li>
+            <li><a href="#about" class="block rounded-lg px-3 py-2 hover:bg-[#e6f4fc]">Pendidikan</a></li>
+          </ul>
+        </li>
+        <li><a href="#projects" class="block px-4 py-3 hover:text-[#1a9ad7] hover:bg-[#e6f4fc]">Proyek</a></li>
+        <li><a href="#experience" class="block px-4 py-3 hover:text-[#1a9ad7] hover:bg-[#e6f4fc]">Pengalaman</a></li>
+        <li><a href="#portfolio" class="block px-4 py-3 hover:text-[#1a9ad7] hover:bg-[#e6f4fc]">Hasil Kerja</a></li>
+        <li><a href="#skills" class="block px-4 py-3 hover:text-[#1a9ad7] hover:bg-[#e6f4fc]">Keahlian</a></li>
+        <li><a href="#contact" class="block px-4 py-3 hover:text-[#1a9ad7] hover:bg-[#e6f4fc]">Kontak</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Tombol laporan melayang (desktop) -->
+  <a href="#contact" class="hidden lg:flex fixed right-2 top-1/2 z-40 w-24 flex-col items-center gap-1 rounded-lg border border-[#1a9ad7] bg-white px-2 py-3 text-center text-[11px] font-medium shadow-xl hover:bg-[#e6f4fc]"><span class="text-2xl" aria-hidden="true">🛡️</span>Hubungi Cepat →</a>
+
+  <main id="main">
+    <!-- HERO SLIDER -->
+    <section aria-label="Sorotan" class="mx-auto max-w-[1140px] px-4 pt-6">
+      <div class="relative overflow-hidden rounded-2xl text-white">
+        <div id="track" class="flex transition-transform duration-700">
+          <figure class="relative min-w-full h-[300px] md:h-[380px]">
+           <img src="images/hero-1.jpeg" alt="Lahan Proyek Kemang Raya" class="h-full w-full object-cover object-[center_63%]">
+            <div class="absolute inset-0 bg-[#112a52]/65"></div>
+          </figure>
+          <figure class="min-w-full h-[300px] md:h-[380px] bg-gradient-to-r from-[#1f6fc0] to-[#1a9ad7]"></figure>
+          <figure class="min-w-full h-[300px] md:h-[380px] bg-gradient-to-r from-[#112a52] to-[#0a1830]"></figure>
+        </div>
+        <div class="absolute inset-0 flex items-center px-14 md:px-20">
+          <div>
+            <h1 class="text-3xl md:text-5xl font-bold mb-3 max-w-2xl">Halo, saya Rahma Hidayanti</h1>
+            <p class="max-w-xl text-white/90 mb-6">Lulusan SMKN 1 Binuang jurusan Multimedia, berpengalaman sebagai Head Administrasi (2023 - 2025).</p>
+            <a href="#projects" class="inline-block rounded-full bg-[#ffc72c] px-6 py-3 font-semibold text-[#112a52] hover:brightness-95">Lihat Proyek →</a>
+          </div>
+        </div>
+        <button id="prev" aria-label="Slide sebelumnya" class="absolute left-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-white/80 text-gray-900 hover:bg-white">‹</button>
+        <button id="next" aria-label="Slide berikutnya" class="absolute right-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-white/80 text-gray-900 hover:bg-white">›</button>
+        <div id="dots" class="absolute bottom-4 inset-x-0 flex justify-center gap-2"></div>
+      </div>
+    </section>
+
+    <!-- PROMO LIST = PROYEK -->
+    <section id="projects" class="mt-14 bg-white py-12">
+      <div class="mx-auto max-w-[1140px] px-4">
+        <div class="mx-auto max-w-3xl text-center mb-8">
+          <h2 class="text-2xl md:text-3xl font-bold bg-gradient-to-r from-[#1a9ad7] to-[#1a9ad7] bg-clip-text text-transparent mb-3">Proyek yang Saya Pegang</h2>
+          <p class="text-gray-600">Pernah memegang 4 proyek sekaligus selama menjadi Head Administrasi.</p>
+        </div>
+        <ul class="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+          <li class="flex flex-col rounded-2xl bg-white p-3 shadow-sm md:p-4"><img src="images/proyek-1.jpeg" alt="Tanah Kavling Kemang Raya Loa Buah" class="mb-3 h-28 w-full rounded-lg object-cover md:h-36"><h3 class="font-semibold">Tanah Kavling Kemang Raya Loa Buah</h3><p class="my-1 text-sm text-gray-600">Proyek tanah kavling yang saya pegang bersamaan dengan proyek lainnya.</p><p class="mb-3 text-xs text-gray-500">Selama menjabat</p><a href="#" class="mt-auto text-sm font-semibold text-[#1a9ad7] hover:underline">Selengkapnya →</a></li>
+          <li class="flex flex-col rounded-2xl bg-white p-3 shadow-sm md:p-4"><img src="images/proyek-2.jpeg" alt="Tanah Kavling Kemang Raya Pesona Mahakam" class="mb-3 h-28 w-full rounded-lg object-cover md:h-36"><h3 class="font-semibold">Tanah Kavling Kemang Raya Pesona Mahakam</h3><p class="my-1 text-sm text-gray-600">Proyek tanah kavling yang saya pegang bersamaan dengan proyek lainnya.</p><p class="mb-3 text-xs text-gray-500">Selama menjabat</p><a href="#" class="mt-auto text-sm font-semibold text-[#1a9ad7] hover:underline">Selengkapnya →</a></li>
+          <li class="flex flex-col rounded-2xl bg-white p-3 shadow-sm md:p-4"><img src="images/proyek-3.jpeg" alt="Tanah Kavling Kemang Raya Perjuangan" class="mb-3 h-28 w-full rounded-lg object-cover md:h-36"><h3 class="font-semibold">Tanah Kavling Kemang Raya Perjuangan</h3><p class="my-1 text-sm text-gray-600">Proyek tanah kavling yang saya pegang bersamaan dengan proyek lainnya.</p><p class="mb-3 text-xs text-gray-500">Selama menjabat</p><a href="#" class="mt-auto text-sm font-semibold text-[#1a9ad7] hover:underline">Selengkapnya →</a></li>
+          <li class="flex flex-col rounded-2xl bg-white p-3 shadow-sm md:p-4"><img src="images/proyek-4.jpeg" alt="Tanah Kavling Kemang Raya Simpang Pasir" class="mb-3 h-28 w-full rounded-lg object-cover md:h-36"><h3 class="font-semibold">Tanah Kavling Kemang Raya Simpang Pasir</h3><p class="my-1 text-sm text-gray-600">Proyek tanah kavling yang saya pegang bersamaan dengan proyek lainnya.</p><p class="mb-3 text-xs text-gray-500">Selama menjabat</p><a href="#" class="mt-auto text-sm font-semibold text-[#1a9ad7] hover:underline">Selengkapnya →</a></li>
+        </ul>
+        <p class="mt-8 text-center"><a href="#" class="inline-flex items-center gap-2 rounded-full bg-[#1a9ad7] px-6 py-3 font-semibold text-white hover:bg-[#112a52]">Lihat Semua Proyek →</a></p>
+      </div>
+    </section>
+
+    <!-- BERITA & ARTIKEL = PENGALAMAN KERJA -->
+    <section id="experience" class="py-12">
+      <div class="mx-auto max-w-[1140px] px-4">
+        <h2 class="mb-6 text-center text-2xl md:text-3xl font-bold text-[#1a9ad7]">Pengalaman Kerja</h2>
+        <div class="mb-8 rounded-2xl bg-[#1a9ad7] p-4">
+          <h3 class="mb-3 font-semibold text-white">Sorotan Karier</h3>
+          <ul class="flex gap-3 overflow-x-auto">
+            <li class="min-w-[220px] flex-1 rounded-xl bg-white p-3 text-sm"><p class="font-medium">Head Administrasi</p><p class="text-xs text-gray-500">Lihat →</p></li>
+            <li class="min-w-[220px] flex-1 rounded-xl bg-white p-3 text-sm"><p class="font-medium">Juli 2023 - Agustus 2025</p><p class="text-xs text-gray-500">Lihat →</p></li>
+            <li class="min-w-[220px] flex-1 rounded-xl bg-white p-3 text-sm"><p class="font-medium">Sekitar 2 tahun</p><p class="text-xs text-gray-500">Lihat →</p></li>
+          </ul>
+        </div>
+        <div id="newsTabs" class="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filter pengalaman kerja">
+          <button data-f="all" aria-pressed="true" class="tab rounded-full border border-[#1a9ad7] px-5 py-2 text-sm font-medium text-[#1a9ad7] aria-pressed:bg-[#2b78a8] aria-pressed:border-[#2b78a8] aria-pressed:text-white">Semua</button>
+          <button data-f="Jabatan" aria-pressed="false" class="tab rounded-full border border-[#1a9ad7] px-5 py-2 text-sm font-medium text-[#1a9ad7] aria-pressed:bg-[#2b78a8] aria-pressed:border-[#2b78a8] aria-pressed:text-white">Jabatan</button>
+          <button data-f="Tugas" aria-pressed="false" class="tab rounded-full border border-[#1a9ad7] px-5 py-2 text-sm font-medium text-[#1a9ad7] aria-pressed:bg-[#2b78a8] aria-pressed:border-[#2b78a8] aria-pressed:text-white">Tugas</button>
+        </div>
+        <ul id="newsGrid" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <li data-cat="Jabatan"><article class="h-full overflow-hidden rounded-2xl border hover:shadow-lg transition"><img src="images/pengalaman-1.jpeg" alt="Head Administrasi" class="h-40 w-full object-cover"><div class="p-5"><p class="mb-2 flex justify-between text-xs"><span class="font-semibold text-[#1a9ad7]">Jabatan</span><span class="text-gray-500">Juli 2023 - Agustus 2025</span></p><h3 class="mb-2 font-semibold">Head Administrasi</h3><p class="mb-3 text-sm text-gray-600">PT Ras Khami Sukses, selama sekitar 2 tahun.</p><a href="#" class="text-sm font-semibold text-[#1a9ad7] hover:underline">Selengkapnya →</a></div></article></li>
+          <li data-cat="Tugas"><article class="h-full overflow-hidden rounded-2xl border hover:shadow-lg transition"><img src="images/pengalaman-2.jpeg" alt="Pengurusan Berkas &amp; Legalitas Tanah" class="h-40 w-full object-cover object-top"><div class="p-5"><p class="mb-2 flex justify-between text-xs"><span class="font-semibold text-[#1a9ad7]">Tugas</span><span class="text-gray-500">Juli 2023 - Agustus 2025</span></p><h3 class="mb-2 font-semibold">Pengurusan Berkas &amp; Legalitas Tanah</h3><p class="mb-3 text-sm text-gray-600">Mengerjakan berkas-berkas administrasi, misalnya pengurusan legalitas tanah.</p><a href="#" class="text-sm font-semibold text-[#1a9ad7] hover:underline">Selengkapnya →</a></div></article></li>
+          <li data-cat="Tugas"><article class="h-full overflow-hidden rounded-2xl border hover:shadow-lg transition"><img src="images/keuangan.jpg" alt="Pencatatan Keuangan" class="h-40 w-full object-cover"><div class="p-5"><p class="mb-2 flex justify-between text-xs"><span class="font-semibold text-[#1a9ad7]">Tugas</span><span class="text-gray-500">Juli 2023 - Agustus 2025</span></p><h3 class="mb-2 font-semibold">Pencatatan Keuangan</h3><p class="mb-3 text-sm text-gray-600">Menginput data pemasukan dan pengeluaran perusahaan.</p><a href="#" class="text-sm font-semibold text-[#1a9ad7] hover:underline">Selengkapnya →</a></div></article></li>
+          <li data-cat="Tugas"><article class="h-full overflow-hidden rounded-2xl border hover:shadow-lg transition"><img src="images/pengalaman-4.jpeg" alt="Pelayanan Konsumen" class="h-40 w-full object-cover"><div class="p-5"><p class="mb-2 flex justify-between text-xs"><span class="font-semibold text-[#1a9ad7]">Tugas</span><span class="text-gray-500">Juli 2023 - Agustus 2025</span></p><h3 class="mb-2 font-semibold">Pelayanan Konsumen</h3><p class="mb-3 text-sm text-gray-600">Melayani dan membantu kebutuhan konsumen.</p><a href="#" class="text-sm font-semibold text-[#1a9ad7] hover:underline">Selengkapnya →</a></div></article></li>
+          <li data-cat="Tugas"><article class="h-full overflow-hidden rounded-2xl border hover:shadow-lg transition"><img src="images/mitra.jpg" alt="Pendampingan Klien &amp; Mitra" class="h-40 w-full object-cover object-[center_55%]"><div class="p-5"><p class="mb-2 flex justify-between text-xs"><span class="font-semibold text-[#1a9ad7]">Tugas</span><span class="text-gray-500">Juli 2023 - Agustus 2025</span></p><h3 class="mb-2 font-semibold">Pendampingan Klien &amp; Mitra</h3><p class="mb-3 text-sm text-gray-600">Sesekali mendampingi atasan menemui klien dan mitra bisnis.</p><a href="#" class="text-sm font-semibold text-[#1a9ad7] hover:underline">Selengkapnya →</a></div></article></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MERCHANT = TUGAS & HASIL KERJA -->
+    <section id="portfolio" class="py-12">
+      <div class="mx-auto max-w-[1140px] px-4">
+        <h2 class="mb-2 text-center text-2xl md:text-3xl font-bold text-[#1a9ad7]">Tugas &amp; Hasil Kerja</h2>
+        <p class="mx-auto mb-8 max-w-2xl text-center text-gray-600">Tugas utama saya selama menjadi Head Administrasi di PT Ras Khami Sukses.</p>
+        <ul class="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+          <li><a href="#" class="block"><img src="images/hasil-1.jpeg" alt="Berkas &amp; Legalitas Tanah" class="mb-3 aspect-[3/4] w-full rounded-xl object-cover"><p class="font-semibold">Berkas &amp; Legalitas Tanah</p><p class="text-sm text-gray-500">Periode 2023 - 2025</p></a></li>
+          <li><a href="#" class="block"><img src="images/hasil-2.jpeg" alt="Pencatatan Keuangan" class="mb-3 aspect-[3/4] w-full rounded-xl object-cover"><p class="font-semibold">Pencatatan Keuangan</p><p class="text-sm text-gray-500">Periode 2023 - 2025</p></a></li>
+          <li><a href="#" class="block"><img src="images/hasil-3.jpeg" alt="Pelayanan Konsumen" class="mb-3 aspect-[3/4] w-full rounded-xl object-cover object-center"><p class="font-semibold">Pelayanan Konsumen</p><p class="text-sm text-gray-500">Periode 2023 - 2025</p></a></li>
+          <li><a href="#" class="block"><img src="images/hasil-4.jpeg" alt="Klien &amp; Mitra Bisnis" class="mb-3 aspect-[3/4] w-full rounded-xl object-cover"><p class="font-semibold">Klien &amp; Mitra Bisnis</p><p class="text-sm text-gray-500">Periode 2023 - 2025</p></a></li>
+        </ul>
+        <p class="mt-8 text-center"><a href="#experience" class="inline-flex items-center gap-2 rounded-full bg-[#1a9ad7] px-6 py-3 text-sm font-semibold text-white hover:bg-[#2b78a8]">Lihat Pengalaman Lainnya →</a></p>
+      </div>
+    </section>
+
+    <!-- KARTU FITUR = TENTANG -->
+    <section id="about" class="py-6">
+      <div class="mx-auto max-w-[1140px] px-4">
+        <h2 class="sr-only">Tentang Saya</h2>
+        <ul class="grid grid-cols-2 gap-4">
+          <li class="relative flex overflow-hidden rounded-2xl p-5 text-white bg-[#2b78a8]"><div class="relative z-10 flex flex-col md:w-3/5"><h3 class="mb-2 text-lg font-semibold leading-tight">Profil Singkat</h3><p class="mb-4 hidden text-xs text-white/90 md:block">Rahma Hidayanti, Head Administrasi 2023 - 2025.</p><a href="#about" class="mt-auto inline-block self-start rounded-full bg-[#ffe566] px-4 py-1.5 text-xs font-semibold text-[#112a52] hover:brightness-95">Pelajari →</a></div><div role="img" aria-label="Ilustrasi Profil Singkat" class="absolute bottom-0 right-0 hidden h-3/4 w-2/5 rounded-tl-full bg-white/20 md:block"></div></li>
+          <li class="relative flex overflow-hidden rounded-2xl p-5 text-white bg-[#14b0b5]"><div class="relative z-10 flex flex-col md:w-3/5"><h3 class="mb-2 text-lg font-semibold leading-tight">Pendidikan</h3><p class="mb-4 hidden text-xs text-white/90 md:block">SMKN 1 Binuang, jurusan Multimedia (2022).</p><a href="#about" class="mt-auto inline-block self-start rounded-full bg-[#ffe566] px-4 py-1.5 text-xs font-semibold text-[#112a52] hover:brightness-95">Pelajari →</a></div><div role="img" aria-label="Ilustrasi Pendidikan" class="absolute bottom-0 right-0 hidden h-3/4 w-2/5 rounded-tl-full bg-white/20 md:block"></div></li>
+          <li class="relative flex overflow-hidden rounded-2xl p-5 text-white bg-[#9b7fd0]"><div class="relative z-10 flex flex-col md:w-3/5"><h3 class="mb-2 text-lg font-semibold leading-tight">Pengalaman Kerja</h3><p class="mb-4 hidden text-xs text-white/90 md:block">Head Administrasi di PT Ras Khami Sukses, Juli 2023 - Agustus 2025.</p><a href="#experience" class="mt-auto inline-block self-start rounded-full bg-[#ffe566] px-4 py-1.5 text-xs font-semibold text-[#112a52] hover:brightness-95">Pelajari →</a></div><div role="img" aria-label="Ilustrasi Pengalaman Kerja" class="absolute bottom-0 right-0 hidden h-3/4 w-2/5 rounded-tl-full bg-white/20 md:block"></div></li>
+          <li class="relative flex overflow-hidden rounded-2xl p-5 text-white bg-[#3aa7e0]"><div class="relative z-10 flex flex-col md:w-3/5"><h3 class="mb-2 text-lg font-semibold leading-tight">Keahlian</h3><p class="mb-4 hidden text-xs text-white/90 md:block">Komunikasi, Excel, Word, kerja sama tim.</p><a href="#skills" class="mt-auto inline-block self-start rounded-full bg-[#ffe566] px-4 py-1.5 text-xs font-semibold text-[#112a52] hover:brightness-95">Pelajari →</a></div><div role="img" aria-label="Ilustrasi Keahlian" class="absolute bottom-0 right-0 hidden h-3/4 w-2/5 rounded-tl-full bg-white/20 md:block"></div></li>
+          <li class="relative flex overflow-hidden rounded-2xl p-5 text-white bg-[#2b78a8]"><div class="relative z-10 flex flex-col md:w-3/5"><h3 class="mb-2 text-lg font-semibold leading-tight">Pimpin Proyek</h3><p class="mb-4 hidden text-xs text-white/90 md:block">Pernah memegang 4 proyek sekaligus.</p><a href="#projects" class="mt-auto inline-block self-start rounded-full bg-[#ffe566] px-4 py-1.5 text-xs font-semibold text-[#112a52] hover:brightness-95">Pelajari →</a></div><div role="img" aria-label="Ilustrasi Pimpin Proyek" class="absolute bottom-0 right-0 hidden h-3/4 w-2/5 rounded-tl-full bg-white/20 md:block"></div></li>
+          <li class="relative flex overflow-hidden rounded-2xl p-5 text-white bg-[#14b0b5]"><div class="relative z-10 flex flex-col md:w-3/5"><h3 class="mb-2 text-lg font-semibold leading-tight">Hubungi Saya</h3><p class="mb-4 hidden text-xs text-white/90 md:block">Email, telepon, dan lokasi.</p><a href="#contact" class="mt-auto inline-block self-start rounded-full bg-[#ffe566] px-4 py-1.5 text-xs font-semibold text-[#112a52] hover:brightness-95">Pelajari →</a></div><div role="img" aria-label="Ilustrasi Hubungi Saya" class="absolute bottom-0 right-0 hidden h-3/4 w-2/5 rounded-tl-full bg-white/20 md:block"></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BANNER KONTAK -->
+    <section id="contact" class="py-6">
+      <div class="mx-auto max-w-[1140px] px-4">
+        <div class="relative flex items-center overflow-hidden rounded-2xl bg-gradient-to-r from-[#e6f4fc] via-[#eef7fd] to-[#d4ecfa] text-[#112a52] md:h-[320px]">
+          <img src="images/kontak.jpeg" alt="Foto kontak" class="hidden md:block absolute right-0 top-0 h-full w-3/5 object-cover object-[center_50%] [mask-image:linear-gradient(to_right,transparent_0%,black_30%)]">
+          <div class="relative z-10 p-8 md:w-3/5 md:px-14 md:py-10">
+            <h2 class="mb-3 text-xl md:text-2xl font-semibold">Hubungi Saya</h2>
+            <p class="mb-5 max-w-md text-sm text-gray-700">Punya pertanyaan atau ingin bekerja sama? Hubungi saya di 083150524419.</p>
+            <a href="mailto:2581036@unai.edu" class="inline-block rounded-full bg-[#ffe566] px-6 py-2.5 text-sm font-semibold hover:brightness-95">Kirim Pesan →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KURS = KEAHLIAN -->
+    <section id="skills" class="py-12">
+      <div class="mx-auto grid max-w-[1140px] gap-8 px-4 lg:grid-cols-2">
+        <div>
+          <h2 class="mb-2 text-xl md:text-2xl font-semibold text-[#1a9ad7]">Tingkat Keahlian</h2>
+          <p class="mb-6 text-gray-600">Lihat tingkat keahlian saya di sini.</p>
+          
+          <!-- Ilustrasi Keahlian -->
+          <div class="relative hidden h-64 w-full items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#1a9ad7] via-[#3eb2e8] to-[#74ccf4] p-6 shadow-sm md:flex">
+            <div class="absolute -left-8 -top-8 h-32 w-32 rounded-full bg-white/15"></div>
+            <div class="absolute -bottom-10 -right-6 h-40 w-40 rounded-full bg-white/15"></div>
+
+            <div class="relative z-10 flex w-full max-w-[300px] flex-col items-center">
+              <div class="w-56 rounded-t-xl border-4 border-[#112a52] bg-white p-3 shadow-lg">
+                <div class="mb-2 flex items-center gap-1.5">
+                  <span class="h-2 w-2 rounded-full bg-red-400"></span>
+                  <span class="h-2 w-2 rounded-full bg-yellow-400"></span>
+                  <span class="h-2 w-2 rounded-full bg-green-400"></span>
+                </div>
+                <div class="space-y-1.5">
+                  <div class="h-2.5 w-3/4 rounded bg-[#1a9ad7]/30"></div>
+                  <div class="grid grid-cols-3 gap-1">
+                    <div class="h-6 rounded bg-emerald-100 p-1 text-[8px] font-bold text-emerald-700">XLSX</div>
+                    <div class="h-6 rounded bg-blue-100 p-1 text-[8px] font-bold text-blue-700">DOCX</div>
+                    <div class="h-6 rounded bg-amber-100 p-1 text-[8px] font-bold text-amber-700">ARSIP</div>
+                  </div>
+                  <div class="h-2 w-full rounded bg-gray-100"></div>
+                  <div class="h-2 w-5/6 rounded bg-gray-100"></div>
+                </div>
+              </div>
+              <div class="h-2.5 w-64 rounded-b-lg bg-[#112a52]"></div>
+
+              <div class="absolute -left-3 top-6 flex items-center gap-2 rounded-xl border border-blue-100 bg-white px-3 py-2 shadow-md">
+                <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-100 text-xs font-bold text-emerald-700">📊</span>
+                <div>
+                  <p class="text-[10px] font-bold text-[#112a52]">Administrasi</p>
+                  <p class="text-[9px] text-emerald-600">Excel &amp; Legalitas</p>
+                </div>
+              </div>
+
+              <div class="absolute -right-3 bottom-3 flex items-center gap-2 rounded-xl border border-blue-100 bg-white px-3 py-2 shadow-md">
+                <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-100 text-xs font-bold text-amber-700">🎨</span>
+                <div>
+                  <p class="text-[10px] font-bold text-[#112a52]">Multimedia</p>
+                  <p class="text-[9px] text-[#1a9ad7]">Desain &amp; Dokumen</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-lg border border-[#1a9ad7] bg-white p-4">
+          <p class="mb-3 flex items-center justify-between text-sm"><span class="font-semibold text-[#1a9ad7]">Pembaruan 29 Nov 2026</span><a href="#" class="hidden font-semibold text-[#1a9ad7] hover:underline md:inline">Selengkapnya →</a></p>
+          <div id="skTabs" class="mb-3 flex gap-2" role="group" aria-label="Kategori keahlian">
+            <button data-p="p1" aria-pressed="true" class="sk border px-4 py-1.5 text-xs aria-pressed:bg-[#2b78a8] aria-pressed:text-white aria-pressed:border-[#2b78a8] border-[#2b78a8] text-[#2b78a8]">Teknis</button>
+            <button data-p="p2" aria-pressed="false" class="sk border px-4 py-1.5 text-xs aria-pressed:bg-[#2b78a8] aria-pressed:text-white aria-pressed:border-[#2b78a8] border-[#6ab04c] text-[#6ab04c]">Soft Skill</button>
+            <button data-p="p3" aria-pressed="false" class="sk border px-4 py-1.5 text-xs aria-pressed:bg-[#2b78a8] aria-pressed:text-white aria-pressed:border-[#2b78a8] border-[#8e7cc3] text-[#8e7cc3]">Pendidikan</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table id="p1" class="w-full text-left text-sm"><caption class="sr-only">Keahlian teknis</caption><thead><tr class="border-b-2 border-gray-800"><th scope="col" class="py-2">Keahlian</th><th scope="col" class="py-2">Keterangan</th></tr></thead><tbody class="[&>tr]:border-b [&>tr]:border-gray-800"><tr><td class="py-2 pr-3">Microsoft Excel</td><td class="py-2">Pencatatan pemasukan dan pengeluaran</td></tr><tr><td class="py-2 pr-3">Microsoft Word</td><td class="py-2">Penyusunan berkas dan dokumen</td></tr><tr><td class="py-2 pr-3">Pengurusan Berkas</td><td class="py-2">Termasuk legalitas tanah</td></tr><tr><td class="py-2 pr-3">Multimedia</td><td class="py-2">Lulusan SMK jurusan Multimedia</td></tr></tbody></table>
+            <table id="p2" class="hidden w-full text-left text-sm"><caption class="sr-only">Soft skill</caption><thead><tr class="border-b-2 border-gray-800"><th scope="col" class="py-2">Keahlian</th><th scope="col" class="py-2">Keterangan</th></tr></thead><tbody class="[&>tr]:border-b [&>tr]:border-gray-800"><tr><td class="py-2 pr-3">Komunikasi</td><td class="py-2">Dengan konsumen dan klien</td></tr><tr><td class="py-2 pr-3">Kerja Sama Tim</td><td class="py-2">Bekerja sama antar tim</td></tr><tr><td class="py-2 pr-3">Kepemimpinan Proyek</td><td class="py-2">Pernah memegang 4 proyek sekaligus</td></tr></tbody></table>
+            <table id="p3" class="hidden w-full text-left text-sm"><caption class="sr-only">Pendidikan</caption><thead><tr class="border-b-2 border-gray-800"><th scope="col" class="py-2">Sekolah</th><th scope="col" class="py-2">Keterangan</th></tr></thead><tbody class="[&>tr]:border-b [&>tr]:border-gray-800"><tr><td class="py-2 pr-3">SMKN 1 Binuang</td><td class="py-2">Jurusan Multimedia, lulus 2022</td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANNER GOURMET = RINGKASAN KARIER -->
+    <section class="py-6">
+      <div class="mx-auto max-w-[1140px] px-4">
+        <div class="relative overflow-hidden rounded-xl bg-gradient-to-r from-black via-[#111] to-[#4a3600] p-8 text-white md:p-12">
+          <div class="relative z-10 md:w-3/5">
+            <h2 class="mb-2 text-lg font-semibold md:text-xl"><span class="hidden md:block">Ringkasan Karier:</span> Pengalaman yang Terus Berkembang</h2>
+            <p class="hidden text-xs text-white/90 md:block">Head Administrasi di PT Ras Khami Sukses, Juli 2023 - Agustus 2025.</p>
+          </div>
+          <div role="img" aria-label="Lencana pengalaman" class="absolute right-8 top-1/2 hidden h-32 w-32 -translate-y-1/2 items-center justify-center rounded-full border-4 border-[#d4a017] text-center text-sm font-bold text-[#d4a017] md:flex">HEAD<br>ADMIN</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANNER INTEGRITAS -->
+    <section class="py-6">
+      <div class="mx-auto max-w-[1140px] px-4">
+        <p class="rounded-xl bg-gradient-to-r from-[#f1f9fe] via-[#d6edfb] to-[#7fc3ee] p-6 text-xs leading-relaxed text-[#112a52] md:min-h-[160px] md:p-10 md:pr-[45%]">Saya berkomitmen bekerja dengan teliti dan bertanggung jawab, berkomunikasi dengan baik kepada konsumen dan klien, serta terus belajar bersama tim.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- PITA TEKS BERJALAN (RUNNING TEXT) -->
+  <div class="mt-6 overflow-hidden bg-gradient-to-r from-[#1379b8] via-[#1a9ad7] to-[#32b5ee] py-2.5 text-xs font-medium text-white">
+    <div class="animate-ticker">
+      <div class="flex shrink-0 items-center gap-8 pr-8">
+        <span>Terbuka untuk peluang kerja sama di bidang Administrasi, Pengelolaan Dokumen &amp; Multimedia</span>
+        <span>•</span>
+        <span>Berpengalaman sebagai Head Administrasi di PT Ras Khami Sukses (2023 – 2025)</span>
+        <span>•</span>
+        <span>Hubungi langsung via WhatsApp / Telepon di 083150524419 atau email 2581036@unai.edu</span>
+        <span>•</span>
+      </div>
+      <div class="flex shrink-0 items-center gap-8 pr-8" aria-hidden="true">
+        <span>Terbuka untuk peluang kerja sama di bidang Administrasi, Pengelolaan Dokumen &amp; Multimedia</span>
+        <span>•</span>
+        <span>Berpengalaman sebagai Head Administrasi di PT Ras Khami Sukses (2023 – 2025)</span>
+        <span>•</span>
+        <span>Hubungi langsung via WhatsApp / Telepon di 083150524419 atau email 2581036@unai.edu</span>
+        <span>•</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#2b2b2b] text-white">
+    <div class="mx-auto max-w-[1140px] px-4 py-10">
+      <p class="mb-8 flex justify-center"><img src="images/logo.png" alt="Logo Rahma Hidayanti" class="h-10 w-auto"></p>
+      <div class="grid grid-cols-2 gap-8 md:grid-cols-3 lg:grid-cols-5">
+        <nav aria-label="Footer proyek"><h2 class="mb-3 font-semibold">Proyek</h2><ul class="space-y-2 text-sm text-white/80"><li><a href="#projects" class="hover:text-white">Semua Proyek</a></li><li><a href="#portfolio" class="hover:text-white">Tugas &amp; Hasil Kerja</a></li></ul></nav>
+        <nav aria-label="Footer pengalaman"><h2 class="mb-3 font-semibold">Pengalaman</h2><ul class="space-y-2 text-sm text-white/80"><li><a href="#experience" class="hover:text-white">Jabatan</a></li><li><a href="#experience" class="hover:text-white">Tugas</a></li></ul></nav>
+        <nav aria-label="Footer tentang"><h2 class="mb-3 font-semibold">Tentang</h2><ul class="space-y-2 text-sm text-white/80"><li><a href="#about" class="hover:text-white">Profil</a></li><li><a href="#about" class="hover:text-white">Pendidikan</a></li></ul></nav>
+        <nav aria-label="Footer keahlian">
+        <h2 class="mb-3 font-semibold">Keahlian</h2>
+        <ul class="space-y-2 text-sm text-white/80">
+          <li><a href="#skills" class="hover:text-white">Teknis</a></li>
+          <li><a href="#skills" class="hover:text-white">Soft Skill</a></li>
+        </ul>
+      </nav>
+        <div><h2 class="mb-3 font-semibold">Kontak</h2><ul class="space-y-2 text-sm text-white/80"><li><a href="mailto:2581036@unai.edu" class="hover:text-white">2581036@unai.edu</a></li><li>083150524419</li><li>Samarinda, Indonesia</li></ul></div>
+      </div>
+      <p class="mt-8 border-t border-white/20 pt-5 text-xs text-white/80">© 2026 Rahma Hidayanti. Seluruh hak cipta dilindungi.</p>
+      <ul class="mt-4 flex gap-3">
+        <li><a href="#" aria-label="Facebook" class="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-xs font-semibold hover:bg-white/30">FB</a></li>
+        <li><a href="#" aria-label="Instagram" class="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-xs font-semibold hover:bg-white/30">IG</a></li>
+        <li><a href="#" aria-label="LinkedIn" class="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-xs font-semibold hover:bg-white/30">IN</a></li>
+        <li><a href="#" aria-label="YouTube" class="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-xs font-semibold hover:bg-white/30">YT</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Maskot melayang + cookie -->
+  <a href="#contact" aria-label="Hubungi saya" class="fixed bottom-16 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#1a9ad7] bg-white text-2xl shadow-lg hover:bg-[#e6f4fc]">💬</a>
+  <div id="cookie" class="fixed inset-x-0 bottom-0 z-50 flex items-center justify-center gap-4 bg-gray-200 p-2 text-[11px] text-gray-700">
+    <span>Situs ini menggunakan cookie untuk meningkatkan pengalaman Anda.</span>
+    <button id="cookieOk" class="rounded bg-[#1a9ad7] px-3 py-1 font-semibold text-white">Accept</button>
+  </div>
+
+  <!-- Skrip kecil: slider, filter tab, tab tabel, cookie -->
+  <script>
+    const track = document.getElementById('track'), dots = document.getElementById('dots');
+    const n = track.children.length; let i = 0, t;
+    for (let k = 0; k < n; k++) {
+      const b = document.createElement('button');
+      b.setAttribute('aria-label', 'Slide ' + (k + 1));
+      b.onclick = () => { go(k); auto(); };
+      dots.appendChild(b);
+    }
+    function go(x) {
+      i = (x + n) % n;
+      track.style.transform = 'translateX(-' + i * 100 + '%)';
+      [...dots.children].forEach((d, k) => d.className = 'h-2.5 rounded-full transition-all ' + (k === i ? 'w-7 bg-white' : 'w-2.5 bg-white/60'));
+    }
+    function auto() { clearInterval(t); t = setInterval(() => go(i + 1), 4000); }
+    document.getElementById('prev').onclick = () => { go(i - 1); auto(); };
+    document.getElementById('next').onclick = () => { go(i + 1); auto(); };
+    go(0); auto();
+
+    function press(btns, act) { btns.forEach(b => b.setAttribute('aria-pressed', b === act)); }
+    const nb = [...document.querySelectorAll('#newsTabs button')];
+    nb.forEach(b => b.onclick = () => {
+      press(nb, b);
+      document.querySelectorAll('#newsGrid > li').forEach(li => li.classList.toggle('hidden', b.dataset.f !== 'all' && li.dataset.cat !== b.dataset.f));
+    });
+    const sb = [...document.querySelectorAll('#skTabs button')];
+    sb.forEach(b => b.onclick = () => { press(sb, b); ['p1','p2','p3'].forEach(id => document.getElementById(id).classList.toggle('hidden', id !== b.dataset.p)); });
+
+    document.getElementById('cookieOk').onclick = () => document.getElementById('cookie').classList.add('hidden');
+  </script>
 </body>
-
 </html>
