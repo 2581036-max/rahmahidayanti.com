@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rahma Hidayanti | Portofolio</title>
   <link rel="icon" type="image/png" href="images/logo.png">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style>
     a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ffc72c;outline-offset:2px}
@@ -29,10 +29,17 @@
   <!-- HEADER: dua tingkat (logo + utilitas, lalu menu) -->
   <header class="sticky top-0 z-50 bg-white shadow-sm">
     <div class="mx-auto max-w-[1140px] px-4 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2" aria-label="Beranda">
-        <img src="images/logo.png" alt="Logo Rahma Hidayanti" class="h-9 w-auto">
-        <span class="text-xl font-bold text-[#1a9ad7]">Rahma</span>
-      </a>
+      <a href="#" class="inline-flex items-center gap-2.5 focus:outline-none">
+  <img src="images/logo.png" alt="Logo Rahma Hidayanti" class="h-11 w-11 shrink-0 object-contain">
+  <div class="flex flex-col font-['Inter'] leading-none">
+    <span class="text-[19px] md:text-[22px] font-semibold tracking-[0.04em] text-[#222222] uppercase">
+      RAHMA HIDAYANTI
+    </span>
+    <span class="mt-0.5 self-end text-[10px] md:text-[11px] font-semibold tracking-[0.06em] text-[#222222] uppercase">
+      WEB PORTFOLIO
+    </span>
+  </div>
+</a>
       <div class="hidden lg:flex items-center gap-4 text-sm">
         <a href="#contact" class="flex items-center gap-2 rounded-full bg-[#e6f4fc] px-4 py-1.5 text-xs font-medium text-[#1a9ad7] hover:bg-[#cfeafa]">📣 Unduh CV</a>
         <span class="h-5 w-px bg-gray-300" aria-hidden="true"></span>
