@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Biodata | Perbankan Berkualitas dan Tepercaya di Indonesia | J Trust Bank</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Red Hat Display', Arial, Helvetica, sans-serif;
+    }
+
+    img {
+      max-width: 100%;
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-[#f4f8fb] text-slate-800 overflow-x-hidden min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-100">
+    <div class="max-w-[1140px] mx-auto px-4">
+      <div class="flex items-center justify-between py-3 border-b border-slate-200">
+        <a href="index.html">
+          <img src="https://www.jtrustbank.co.id/theme/Site/img/2024/logo-jtrust.png" alt="logo jtrust" class="h-8 sm:h-9">
+        </a>
+        <div class="hidden lg:flex items-center gap-4 text-sm">
+          <a href="https://www.jtrustbank.co.id/id/information/good-corporate-governance/whistle-blowing" target="_blank" rel="noopener" class="rounded-full border border-sky-200 bg-sky-50 px-5 py-2.5 transition duration-200 hover:bg-sky-100 active:scale-95">📢 Lapor Whistleblowing</a>
+          <a href="https://www.jtrustbank.co.id/id/contacts#ourLocation" target="_blank" rel="noopener" class="border-l pl-4 transition duration-200 hover:text-sky-600">📍 Kantor Cabang &amp; ATM</a>
+          <span class="text-sky-600 font-medium">🌐 ID ⌄</span>
+        </div>
+        <button id="mb" class="lg:hidden p-2.5 text-2xl transition duration-200 hover:text-sky-600 active:scale-95" aria-label="Menu">☰</button>
+      </div>
+
+      <div class="hidden lg:flex flex-wrap items-center gap-7 py-3.5 text-sm">
+        <details name="menu" class="relative group">
+          <summary class="cursor-pointer list-none transition duration-200 hover:text-sky-500">E-banking <span class="inline-block transition group-open:rotate-180">⌄</span></summary>
+          <div class="absolute left-0 top-full z-40 mt-2 w-60 rounded-xl bg-white py-2 shadow-xl border border-slate-100">
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/e-banking#e-banking-individual">J NET</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/e-banking#e-banking-business">J NET Business</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/e-banking#jMobile">J MOBILE</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/e-banking#e-banking-faq">FAQ E-Banking</a>
+          </div>
+        </details>
+
+        <details name="menu" class="relative group">
+          <summary class="cursor-pointer list-none transition duration-200 hover:text-sky-500">Merchant <span class="inline-block transition group-open:rotate-180">⌄</span></summary>
+          <div class="absolute left-0 top-full z-40 mt-2 w-60 rounded-xl bg-white py-2 shadow-xl border border-slate-100">
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/merchant/promo-merchant">Promo Merchant</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/merchant/gourmet-choice">Gourmet Choice</a>
+          </div>
+        </details>
+
+        <details name="menu" class="relative group">
+          <summary class="cursor-pointer list-none transition duration-200 hover:text-sky-500">Individu <span class="inline-block transition group-open:rotate-180">⌄</span></summary>
+          <div class="absolute left-0 top-full z-40 mt-2 w-60 rounded-xl bg-white py-2 shadow-xl border border-slate-100">
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/individual/saving">Simpanan</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/individual/terms-deposit">Simpanan Berjangka</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/individual/giro-jtrust">Giro</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/individual/financing">Pinjaman</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/individual/services-rates">Tarif &amp; Layanan</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/kurs_jtrust">Kurs J Trust</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/individual/forex">Forex</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/individual/others">Lainnya</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/promotions">Promosi</a>
+          </div>
+        </details>
+
+        <details name="menu" class="relative group">
+          <summary class="cursor-pointer list-none transition duration-200 hover:text-sky-500">Bisnis <span class="inline-block transition group-open:rotate-180">⌄</span></summary>
+          <div class="absolute left-0 top-full z-40 mt-2 w-60 rounded-xl bg-white py-2 shadow-xl border border-slate-100">
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/business/business-saving">Simpanan Bisnis</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/business/business-terms-deposit">Simpanan Berjangka</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/business/business-giro-jtrust">Giro</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/business/business-financing">Pinjaman Bisnis</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/business/business-employee-benefit-program">Program Manfaat Karyawan</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/business/business-cash-management">Cash Management</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/business/business-trade-and-transaction">Trade Finance</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/business/business-forex">Forex</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/business/business-others">Lainnya</a>
+          </div>
+        </details>
+
+        <details name="menu" class="relative group">
+          <summary class="cursor-pointer list-none transition duration-200 hover:text-sky-500">Prioritas <span class="inline-block transition group-open:rotate-180">⌄</span></summary>
+          <div class="absolute left-0 top-full z-40 mt-2 w-60 rounded-xl bg-white py-2 shadow-xl border border-slate-100">
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/priority/priority-services">Layanan</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/priority/bancassurance">Bancassurance</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/priority/priority-forex">Forex</a>
+          </div>
+        </details>
+
+        <details name="menu" class="relative group">
+          <summary class="cursor-pointer list-none transition duration-200 hover:text-sky-500">Tentang J Trust <span class="inline-block transition group-open:rotate-180">⌄</span></summary>
+          <div class="absolute left-0 top-full z-40 mt-2 w-60 rounded-xl bg-white py-2 shadow-xl border border-slate-100">
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/contacts#ourLocation">Lokasi</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/information/good-corporate-governance">Tata Kelola Perusahaan</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/information/corporate-information">Informasi Perusahaan</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/information/investor-support">Hubungan Investor</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/information/about-j-trust-group">Tentang J Trust Group</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/about-jtrust/sustainability">Keberlanjutan</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/about-jtrust/award">Penghargaan</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/information/mascot">Maskot JTrust</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/contacts">Hubungi Kami</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/pages/career">Karir</a>
+          </div>
+        </details>
+
+        <details name="menu" class="relative group">
+          <summary class="cursor-pointer list-none font-bold text-sky-600 transition duration-200 hover:text-sky-500">Halaman Proyek <span class="inline-block transition group-open:rotate-180">⌄</span></summary>
+          <div class="absolute right-0 top-full z-40 mt-2 w-56 rounded-xl bg-white py-2 shadow-xl border border-slate-100">
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" href="index.html">Home</a>
+            <a class="block px-4 py-2 font-semibold text-sky-600 transition hover:bg-sky-50" href="biodata.html">Biodata</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" href="contact_us.html">Contact Us</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" href="posts.html">Posts</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" href="freepage.html">Free Page</a>
+            <div class="my-1 border-t border-slate-100"></div>
+            <a class="block px-4 py-2 text-xs text-slate-600 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://fti.unai.edu">FTI UNAI ↗</a>
+            <a class="block px-4 py-2 text-xs text-slate-600 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://unai.edu">Website UNAI ↗</a>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <nav id="nv" aria-label="Navigasi Mobile Proyek" class="lg:hidden hidden bg-sky-50 text-xs sm:text-sm border-t border-sky-100">
+      <div class="max-w-[1140px] mx-auto px-4 py-3 flex flex-col gap-2">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+          <a href="index.html" class="transition hover:text-sky-500">Home</a>
+          <a href="biodata.html" class="font-bold text-sky-600 transition hover:text-sky-500">Biodata</a>
+          <a href="contact_us.html" class="transition hover:text-sky-500">Contact Us</a>
+          <a href="posts.html" class="transition hover:text-sky-500">Posts</a>
+          <a href="freepage.html" class="transition hover:text-sky-500">Free Page</a>
+        </div>
+        <div class="flex items-center gap-4 text-xs text-slate-600 pt-1 border-t border-sky-100">
+          <a href="https://fti.unai.edu" target="_blank" rel="noopener" class="underline transition hover:text-sky-600">FTI UNAI</a>
+          <a href="https://unai.edu" target="_blank" rel="noopener" class="underline transition hover:text-sky-600">Website UNAI</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-[1080px] w-full mx-auto px-4 py-8 sm:py-10 space-y-6 flex-1">
+    <section class="rounded-2xl bg-gradient-to-r from-[#0b7fc4] via-[#2ea3df] to-[#3cc8f0] text-white px-6 py-7 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <span class="inline-block rounded-full bg-white/20 px-3 py-1 text-xs font-medium">Profil Mahasiswa</span>
+        <h1 class="text-2xl sm:text-3xl font-bold mt-2">Biodata &amp; Refleksi Belajar</h1>
+        <p class="text-xs sm:text-sm text-white/90 mt-1">Halaman biodata penyusun proyek responsif berbasis Tailwind CSS.</p>
+      </div>
+      <a href="index.html" class="self-start sm:self-center rounded-full bg-[#fdf176] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#1b4a6b] transition duration-200 hover:bg-yellow-300 active:scale-95">
+        ← Kembali ke Home
+      </a>
+    </section>
+
+    <section class="grid md:grid-cols-12 gap-6 items-start">
+      <div class="md:col-span-4 rounded-2xl bg-gradient-to-b from-sky-50/90 via-white to-white border border-sky-100 p-5 shadow-sm text-center relative overflow-hidden">
+        <div class="flex items-center justify-between text-[11px] font-semibold text-sky-700 mb-3">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 border border-sky-200 shadow-2xs">
+            <span class="h-2 w-2 rounded-full bg-emerald-500"></span> Aktif Kuliah
+          </span>
+          <span class="rounded-full bg-[#fdf176]/80 text-[#1b4a6b] px-2.5 py-1">ID Card</span>
+        </div>
+
+        <div class="relative mx-auto max-w-[250px] rounded-2xl p-1.5 bg-gradient-to-tr from-[#0b7fc4] via-[#3cc8f0] to-[#fdf176] shadow-md">
+          <div class="overflow-hidden rounded-xl bg-sky-100">
+            <img src="images/foto-saya.jpg.jpeg" onerror="this.onerror=null;this.src='https://www.jtrustbank.co.id/files/pages/1794900657-210677.jpg'" alt="Foto Pribadi Mahasiswa" class="w-full aspect-[3/4] object-cover object-top transition duration-300 hover:scale-105">
+          </div>
+        </div>
+
+        <h2 class="mt-4 text-lg font-bold text-[#14274F]">Rahma Hidyanti</h2>
+        <p class="text-xs text-sky-700 font-semibold mt-0.5 tracking-wide">NIM: 2581036</p>
+        <span class="mt-2.5 inline-block rounded-full bg-[#14274F] px-3.5 py-1 text-xs font-medium text-white shadow-2xs">FTI UNAI Student</span>
+
+        <div class="mt-4 pt-4 border-t border-sky-100 grid grid-cols-2 gap-2 text-left">
+          <div class="rounded-xl bg-sky-50/80 px-3 py-2 border border-sky-100">
+            <p class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Fakultas</p>
+            <p class="text-xs font-bold text-[#1b4a6b] mt-0.5">FTI UNAI</p>
+          </div>
+          <div class="rounded-xl bg-sky-50/80 px-3 py-2 border border-sky-100">
+            <p class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Fokus</p>
+            <p class="text-xs font-bold text-[#1b4a6b] mt-0.5">Web </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-8 rounded-2xl bg-white border border-sky-100 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-slate-100">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-sky-600">Profil Akademik &amp; Minat</p>
+            <h2 class="text-xl sm:text-2xl font-bold text-[#1b4a6b]">Personal Information</h2>
+          </div>
+          <span class="rounded-full bg-sky-50 border border-sky-200 px-3 py-1 text-xs font-medium text-[#1b4a6b]">Mahasiswa Aktif</span>
+        </div>
+
+        <dl class="divide-y divide-slate-100 text-xs sm:text-sm mt-2">
+          <div class="py-3.5 px-2.5 rounded-xl transition hover:bg-sky-50/60 grid grid-cols-12 gap-3 items-center">
+            <dt class="col-span-4 sm:col-span-3 font-semibold text-slate-700 flex items-center gap-2">
+              <span class="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-sky-100 text-sky-700 text-xs">👤</span>
+              <span>Name</span>
+            </dt>
+            <dd class="col-span-8 sm:col-span-9 text-slate-800 font-semibold">Rahma Hidayanti</dd>
+          </div>
+
+          <div class="py-3.5 px-2.5 rounded-xl transition hover:bg-sky-50/60 grid grid-cols-12 gap-3 items-center">
+            <dt class="col-span-4 sm:col-span-3 font-semibold text-slate-700 flex items-center gap-2">
+              <span class="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-sky-100 text-sky-700 text-xs">🪪</span>
+              <span>NIM</span>
+            </dt>
+            <dd class="col-span-8 sm:col-span-9 text-slate-800 font-medium">2581036</dd>
+          </div>
+
+          <div class="py-3.5 px-2.5 rounded-xl transition hover:bg-sky-50/60 grid grid-cols-12 gap-3 items-center">
+            <dt class="col-span-4 sm:col-span-3 font-semibold text-slate-700 flex items-center gap-2">
+              <span class="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-sky-100 text-sky-700 text-xs">🎓</span>
+              <span>Faculty</span>
+            </dt>
+            <dd class="col-span-8 sm:col-span-9 text-slate-800">Faculty of Information Technology (FTI) – UNAI</dd>
+          </div>
+
+          <div class="py-3.5 px-2.5 rounded-xl transition hover:bg-sky-50/60 grid grid-cols-12 gap-3 items-center">
+            <dt class="col-span-4 sm:col-span-3 font-semibold text-slate-700 flex items-center gap-2">
+              <span class="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-sky-100 text-sky-700 text-xs">🎯</span>
+              <span>Hobbies</span>
+            </dt>
+            <dd class="col-span-8 sm:col-span-9 text-slate-800">Membaca, FreeDiving,</dd>
+          </div>
+
+          <div class="py-3.5 px-2.5 rounded-xl transition hover:bg-sky-50/60 grid grid-cols-12 gap-3 items-start">
+            <dt class="col-span-4 sm:col-span-3 font-semibold text-slate-700 pt-1 flex items-center gap-2">
+              <span class="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-sky-100 text-sky-700 text-xs">⚡</span>
+              <span>Skills</span>
+            </dt>
+            <dd class="col-span-8 sm:col-span-9 flex flex-wrap gap-2">
+              <span class="rounded-full bg-gradient-to-r from-sky-50 to-cyan-50 border border-sky-200 px-3 py-1 text-xs font-semibold text-[#1b4a6b] transition hover:-translate-y-0.5 hover:shadow-2xs">HTML</span>
+              <span class="rounded-full bg-gradient-to-r from-sky-50 to-cyan-50 border border-sky-200 px-3 py-1 text-xs font-semibold text-[#1b4a6b] transition hover:-translate-y-0.5 hover:shadow-2xs">CSS</span>
+              <span class="rounded-full bg-gradient-to-r from-sky-50 to-cyan-50 border border-sky-200 px-3 py-1 text-xs font-semibold text-[#1b4a6b] transition hover:-translate-y-0.5 hover:shadow-2xs">JavaScript</span>
+              <span class="rounded-full bg-gradient-to-r from-sky-50 to-cyan-50 border border-sky-200 px-3 py-1 text-xs font-semibold text-[#1b4a6b] transition hover:-translate-y-0.5 hover:shadow-2xs">Tailwind CSS</span>
+              <span class="rounded-full bg-gradient-to-r from-sky-50 to-cyan-50 border border-sky-200 px-3 py-1 text-xs font-semibold text-[#1b4a6b] transition hover:-translate-y-0.5 hover:shadow-2xs">Git &amp; GitHub</span>
+              <span class="rounded-full bg-gradient-to-r from-sky-50 to-cyan-50 border border-sky-200 px-3 py-1 text-xs font-semibold text-[#1b4a6b] transition hover:-translate-y-0.5 hover:shadow-2xs">Design</span>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="rounded-2xl bg-white border border-sky-100 p-6 sm:p-8 shadow-sm">
+      <h2 class="text-xl sm:text-2xl font-bold text-[#1b4a6b] mb-4">Testimonials &amp; Class Reflections</h2>
+
+      <div class="space-y-4 text-xs sm:text-sm leading-relaxed text-slate-700">
+        <p class="border-l-4 border-[#4BAEEA] bg-sky-50/50 rounded-r-lg py-2.5 pr-4 pl-4">
+          Hal yang paling saya nikmati di kelas ini adalah melihat tata letak halaman tersusun lebih rapi dan terstruktur menggunakan utilitas Tailwind CSS.
+        </p>
+        <p class="border-l-4 border-[#06b0bb] bg-teal-50/40 rounded-r-lg py-2.5 pr-4 pl-4">
+          Tantangan terbesar adalah menyesuaikan tampilan pada layar ponsel—terutama bagian slider, kartu informasi, dan tabel kurs—sehingga saya lebih terbiasa menguji secara mobile-first.
+        </p>
+        <p class="border-l-4 border-[#357ca8] bg-blue-50/40 rounded-r-lg py-2.5 pr-4 pl-4">
+          Cara pandang saya terhadap pengembangan web juga ikut berkembang: bukan hanya soal estetika visual, tetapi juga keterbacaan, responsivitas, validasi, dan kenyamanan pengguna.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#242424] text-white text-sm">
+    <div class="max-w-6xl mx-auto px-4 py-8">
+      <img src="https://www.jtrustbank.co.id/theme/Site/img/2024/footer-logo.png" alt="Jtrust logo" loading="lazy" class="w-52 mx-auto mb-8">
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-6 items-start">
+        <div class="space-y-6">
+          <div>
+            <h4 class="font-bold mb-2">E-Banking</h4>
+            <p class="py-1 opacity-80">J NET</p>
+            <p class="py-1 opacity-80">J NET Business</p>
+            <p class="py-1 opacity-80">J MOBILE</p>
+            <p class="py-1 opacity-80">FAQ E-Banking</p>
+          </div>
+          <div>
+            <h4 class="font-bold mb-2">Merchant</h4>
+            <p class="py-1 opacity-80">Promo Merchant</p>
+            <p class="py-1 opacity-80">Gourmet Choice</p>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-bold mb-2">Individu</h4>
+          <p class="py-1 opacity-80">Simpanan</p>
+          <p class="py-1 opacity-80">Simpanan Berjangka</p>
+          <p class="py-1 opacity-80">Giro</p>
+          <p class="py-1 opacity-80">Pinjaman</p>
+          <p class="py-1 opacity-80">Forex</p>
+          <p class="py-1 opacity-80">Tarif &amp; Layanan</p>
+          <p class="py-1 opacity-80">Kurs J Trust</p>
+          <p class="py-1 opacity-80">Lainnya</p>
+        </div>
+
+        <div>
+          <h4 class="font-bold mb-2">Bisnis</h4>
+          <p class="py-1 opacity-80">Simpanan Bisnis</p>
+          <p class="py-1 opacity-80">Simpanan Berjangka</p>
+          <p class="py-1 opacity-80">Giro</p>
+          <p class="py-1 opacity-80">Pinjaman Bisnis</p>
+          <p class="py-1 opacity-80">Program Manfaat Karyawan</p>
+          <p class="py-1 opacity-80">Cash Management</p>
+          <p class="py-1 opacity-80">Trade Finance</p>
+          <p class="py-1 opacity-80">Forex</p>
+          <p class="py-1 opacity-80">Lainnya</p>
+        </div>
+
+        <div class="space-y-6">
+          <div>
+            <h4 class="font-bold mb-2">Prioritas</h4>
+            <p class="py-1 opacity-80">Layanan</p>
+            <p class="py-1 opacity-80">Bancassurance</p>
+            <p class="py-1 opacity-80">Forex</p>
+          </div>
+          <div>
+            <h4 class="font-bold mb-2">Tentang J Trust</h4>
+            <p class="py-1 opacity-80">Lokasi</p>
+            <p class="py-1 opacity-80">Tata Kelola Perusahaan</p>
+            <p class="py-1 opacity-80">Informasi Perusahaan</p>
+            <p class="py-1 opacity-80">Hubungan Investor</p>
+            <p class="py-1 opacity-80">Tentang J Trust Group</p>
+            <p class="py-1 opacity-80">Keberlanjutan</p>
+            <p class="py-1 opacity-80">Penghargaan</p>
+          </div>
+          <div>
+            <h4 class="font-bold mb-2">Berita</h4>
+            <p class="py-1 opacity-80">Korporasi</p>
+            <p class="py-1 opacity-80">CSR</p>
+            <p class="py-1 opacity-80">Informasi</p>
+          </div>
+          <div>
+            <h4 class="font-bold mb-2">Lainnya</h4>
+            <p class="py-1 opacity-80">Hubungi Kami</p>
+            <p class="py-1 opacity-80">FAQs</p>
+            <p class="py-1 opacity-80">Promosi</p>
+            <p class="py-1 opacity-80">Peta Situs</p>
+            <p class="py-1 opacity-80">Deklarasi Anti Fraud</p>
+            <p class="py-1 opacity-80">Keamanan Perbankan</p>
+            <p class="py-1 opacity-80">Pengaduan Nasabah</p>
+            <p class="py-1 opacity-80">Pengaduan IASC OJK</p>
+            <p class="py-1 opacity-80">Whistleblowing System</p>
+            <p class="py-1 opacity-80">Publikasi Penanganan Pengaduan</p>
+            <p class="py-1 opacity-80">Suku Bunga Dasar Pinjaman</p>
+            <p class="py-1 opacity-80">Suku Bunga Pinjaman</p>
+            <p class="py-1 opacity-80">Suku Bunga Simpanan</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="mt-8 text-xs opacity-85">Copyright © 2026 PT Bank JTrust Indonesia Tbk berizin dan diawasi oleh Otoritas Jasa Keuangan (Otoritas Jasa Keuangan) dan Bank Indonesia, dan anggota Lembaga Penjamin Simpanan (LPS).</p>
+
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-6 pt-4 border-t border-white/15">
+        <div class="flex justify-center gap-4">
+          <a href="https://www.facebook.com/JTrustBankID" target="_blank" rel="noopener">
+            <img src="https://www.jtrustbank.co.id/theme/Site/img/2024/icon/sosmed-fb.svg" alt="Jtrust Facebook" loading="lazy" class="w-8 h-8">
+          </a>
+          <a href="https://www.instagram.com/jtrustbank/" target="_blank" rel="noopener">
+            <img src="https://www.jtrustbank.co.id/theme/Site/img/2024/icon/sosmed-ig.svg" alt="Jtrust Intagram" loading="lazy" class="w-8 h-8">
+          </a>
+          <a href="https://id.linkedin.com/company/bank-jtrust-indonesia?trk=public_profile_topcard_current_company" target="_blank" rel="noopener">
+            <img src="https://www.jtrustbank.co.id/theme/Site/img/2024/icon/sosmed-in.svg" alt="Jtrust linked in" loading="lazy" class="w-8 h-8">
+          </a>
+          <a href="https://www.youtube.com/channel/UC9ms_E48zUIKGh-uWrx4q0g" target="_blank" rel="noopener">
+            <img src="https://www.jtrustbank.co.id/theme/Site/img/2024/icon/sosmed-yt.svg" alt="Jtrust Youtube" loading="lazy" class="w-8 h-8">
+          </a>
+        </div>
+        <img src="https://www.jtrustbank.co.id/theme/Site/img/2024/logo-jtrust-call.png" alt="Jtrust Call" loading="lazy" class="w-36 sm:mr-36">
+      </div>
+
+      <p class="mt-4 text-xs opacity-70">Proyek tugas kuliah, bukan situs resmi. Desain dan gambar milik PT Bank JTrust Indonesia Tbk.</p>
+    </div>
+  </footer>
+
+  <script>
+    const mb = document.getElementById('mb');
+    const nv = document.getElementById('nv');
+    if (mb && nv) {
+      mb.onclick = () => nv.classList.toggle('hidden');
+    }
+  </script>
+</body>
+
+</html>

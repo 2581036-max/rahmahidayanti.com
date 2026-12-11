@@ -1,377 +1,818 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rahma Hidayanti | Portofolio</title>
-  <link rel="icon" type="image/png" href="images/logo.png">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Perbankan Berkualitas dan Tepercaya di Indonesia | J Trust Bank</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
-    a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ffc72c;outline-offset:2px}
-    @keyframes jalanTeks {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+    html {
+      scroll-behavior: smooth;
     }
-    .animate-ticker {
-      display: flex;
-      width: max-content;
-      animation: jalanTeks 22s linear infinite;
+
+    body {
+      font-family: 'Red Hat Display', Arial, Helvetica, sans-serif;
     }
-    .animate-ticker:hover {
+
+    img {
+      max-width: 100%;
+    }
+
+    .judul {
+      background: linear-gradient(90deg, #0b7fc4, #3cc8f0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .kb.on {
+      background: #357ca8;
+      border-color: #357ca8;
+      color: #fff;
+    }
+
+    @keyframes jalanKiri {
+      0% {
+        transform: translateX(100%);
+      }
+
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+
+    .teks-berjalan {
+      display: inline-block;
+      white-space: nowrap;
+      animation: jalanKiri 28s linear infinite;
+    }
+
+    .wadah-berjalan:hover .teks-berjalan {
       animation-play-state: paused;
     }
   </style>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
-<body class="font-[Poppins,sans-serif] text-[#1f2f4c] bg-white">
-  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:px-4 focus:py-2 focus:rounded">Lewati ke konten</a>
 
-  <!-- HEADER: dua tingkat (logo + utilitas, lalu menu) -->
-  <header class="sticky top-0 z-50 bg-white shadow-sm">
-    <div class="mx-auto max-w-[1140px] px-4 h-16 flex items-center justify-between">
-      <a href="#" class="inline-flex items-center gap-2.5 focus:outline-none">
-  <img src="images/logo.png" alt="Logo Rahma Hidayanti" class="h-11 w-11 shrink-0 object-contain">
-  <div class="flex flex-col font-['Inter'] leading-none">
-    <span class="text-[19px] md:text-[22px] font-semibold tracking-[0.04em] text-[#222222] uppercase">
-      RAHMA HIDAYANTI
-    </span>
-    <span class="mt-0.5 self-end text-[10px] md:text-[11px] font-semibold tracking-[0.06em] text-[#222222] uppercase">
-      WEB PORTFOLIO
-    </span>
-  </div>
-</a>
-      <div class="hidden lg:flex items-center gap-4 text-sm">
-        <a href="#contact" class="flex items-center gap-2 rounded-full bg-[#e6f4fc] px-4 py-1.5 text-xs font-medium text-[#1a9ad7] hover:bg-[#cfeafa]">📣 Unduh CV</a>
-        <span class="h-5 w-px bg-gray-300" aria-hidden="true"></span>
-        <a href="#contact" class="flex items-center gap-2 hover:text-[#1a9ad7]">📍 Samarinda</a>
-        <div class="relative group">
-          <button class="rounded-full border px-3 py-1 font-medium">ID ▾</button>
-          <ul class="absolute right-0 hidden group-hover:block group-focus-within:block w-20 rounded-xl bg-white p-1 shadow-xl">
-            <li><a href="#" class="block rounded px-3 py-1 hover:bg-[#e6f4fc]">ID</a></li>
-            <li><a href="#" class="block rounded px-3 py-1 hover:bg-[#e6f4fc]">EN</a></li>
-          </ul>
+<body class="bg-white text-slate-800 overflow-x-hidden pb-12">
+  <header class="bg-white border-b border-slate-100">
+    <div class="max-w-[1140px] mx-auto px-4">
+      <div class="flex items-center justify-between py-3 border-b border-slate-200">
+        <a href="index.html">
+          <img src="https://www.jtrustbank.co.id/theme/Site/img/2024/logo-jtrust.png" alt="logo jtrust" class="h-8 sm:h-9">
+        </a>
+        <div class="hidden lg:flex items-center gap-4 text-sm">
+          <a href="https://www.jtrustbank.co.id/id/information/good-corporate-governance/whistle-blowing" target="_blank" rel="noopener" class="rounded-full border border-sky-200 bg-sky-50 px-5 py-2.5 transition duration-200 hover:bg-sky-100 active:scale-95">📢 Lapor Whistleblowing</a>
+          <a href="https://www.jtrustbank.co.id/id/contacts#ourLocation" target="_blank" rel="noopener" class="border-l pl-4 transition duration-200 hover:text-sky-600">📍 Kantor Cabang &amp; ATM</a>
+          <span class="text-sky-600 font-medium">🌐 ID ⌄</span>
+        </div>
+        <button id="mb" class="lg:hidden p-2.5 text-2xl transition duration-200 hover:text-sky-600 active:scale-95" aria-label="Menu">☰</button>
+      </div>
+
+      <div class="hidden lg:flex flex-wrap items-center gap-7 py-3.5 text-sm">
+        <details name="menu" class="relative group">
+          <summary class="cursor-pointer list-none transition duration-200 hover:text-sky-500">E-banking <span class="inline-block transition group-open:rotate-180">⌄</span></summary>
+          <div class="absolute left-0 top-full z-40 mt-2 w-60 rounded-xl bg-white py-2 shadow-xl border border-slate-100">
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/e-banking#e-banking-individual">J NET</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/e-banking#e-banking-business">J NET Business</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/e-banking#jMobile">J MOBILE</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/e-banking#e-banking-faq">FAQ E-Banking</a>
+          </div>
+        </details>
+
+        <details name="menu" class="relative group">
+          <summary class="cursor-pointer list-none transition duration-200 hover:text-sky-500">Merchant <span class="inline-block transition group-open:rotate-180">⌄</span></summary>
+          <div class="absolute left-0 top-full z-40 mt-2 w-60 rounded-xl bg-white py-2 shadow-xl border border-slate-100">
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/merchant/promo-merchant">Promo Merchant</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/merchant/gourmet-choice">Gourmet Choice</a>
+          </div>
+        </details>
+
+        <details name="menu" class="relative group">
+          <summary class="cursor-pointer list-none transition duration-200 hover:text-sky-500">Individu <span class="inline-block transition group-open:rotate-180">⌄</span></summary>
+          <div class="absolute left-0 top-full z-40 mt-2 w-60 rounded-xl bg-white py-2 shadow-xl border border-slate-100">
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/individual/saving">Simpanan</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/individual/terms-deposit">Simpanan Berjangka</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/individual/giro-jtrust">Giro</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/individual/financing">Pinjaman</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/individual/services-rates">Tarif &amp; Layanan</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/kurs_jtrust">Kurs J Trust</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/individual/forex">Forex</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/individual/others">Lainnya</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/promotions">Promosi</a>
+          </div>
+        </details>
+
+        <details name="menu" class="relative group">
+          <summary class="cursor-pointer list-none transition duration-200 hover:text-sky-500">Bisnis <span class="inline-block transition group-open:rotate-180">⌄</span></summary>
+          <div class="absolute left-0 top-full z-40 mt-2 w-60 rounded-xl bg-white py-2 shadow-xl border border-slate-100">
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/business/business-saving">Simpanan Bisnis</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/business/business-terms-deposit">Simpanan Berjangka</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/business/business-giro-jtrust">Giro</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/business/business-financing">Pinjaman Bisnis</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/business/business-employee-benefit-program">Program Manfaat Karyawan</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/business/business-cash-management">Cash Management</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/business/business-trade-and-transaction">Trade Finance</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/business/business-forex">Forex</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/business/business-others">Lainnya</a>
+          </div>
+        </details>
+
+        <details name="menu" class="relative group">
+          <summary class="cursor-pointer list-none transition duration-200 hover:text-sky-500">Prioritas <span class="inline-block transition group-open:rotate-180">⌄</span></summary>
+          <div class="absolute left-0 top-full z-40 mt-2 w-60 rounded-xl bg-white py-2 shadow-xl border border-slate-100">
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/priority/priority-services">Layanan</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/priority/bancassurance">Bancassurance</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/priority/priority-forex">Forex</a>
+          </div>
+        </details>
+
+        <details name="menu" class="relative group">
+          <summary class="cursor-pointer list-none transition duration-200 hover:text-sky-500">Tentang J Trust <span class="inline-block transition group-open:rotate-180">⌄</span></summary>
+          <div class="absolute left-0 top-full z-40 mt-2 w-60 rounded-xl bg-white py-2 shadow-xl border border-slate-100">
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/contacts#ourLocation">Lokasi</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/information/good-corporate-governance">Tata Kelola Perusahaan</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/information/corporate-information">Informasi Perusahaan</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/information/investor-support">Hubungan Investor</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/information/about-j-trust-group">Tentang J Trust Group</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/about-jtrust/sustainability">Keberlanjutan</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/about-jtrust/award">Penghargaan</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/information/mascot">Maskot JTrust</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/contacts">Hubungi Kami</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://www.jtrustbank.co.id/id/pages/career">Karir</a>
+          </div>
+        </details>
+
+        <details name="menu" class="relative group">
+          <summary class="cursor-pointer list-none font-bold text-sky-600 transition duration-200 hover:text-sky-500">Halaman Proyek <span class="inline-block transition group-open:rotate-180">⌄</span></summary>
+          <div class="absolute right-0 top-full z-40 mt-2 w-56 rounded-xl bg-white py-2 shadow-xl border border-slate-100">
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" href="index.html">Home</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" href="biodata.html">Biodata</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" href="contact_us.html">Contact Us</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" href="posts.html">Posts</a>
+            <a class="block px-4 py-2 transition hover:bg-sky-50 hover:text-sky-600" href="freepage.html">Free Page</a>
+            <div class="my-1 border-t border-slate-100"></div>
+            <a class="block px-4 py-2 text-xs text-slate-600 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://fti.unai.edu">FTI UNAI ↗</a>
+            <a class="block px-4 py-2 text-xs text-slate-600 transition hover:bg-sky-50 hover:text-sky-600" target="_blank" rel="noopener" href="https://unai.edu">Website UNAI ↗</a>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <nav id="nv" aria-label="Navigasi Mobile Proyek" class="lg:hidden hidden bg-sky-50 text-xs sm:text-sm border-t border-sky-100">
+      <div class="max-w-[1140px] mx-auto px-4 py-3 flex flex-col gap-2">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+          <a href="index.html" class="transition hover:text-sky-500">Home</a>
+          <a href="biodata.html" class="transition hover:text-sky-500">Biodata</a>
+          <a href="contact_us.html" class="transition hover:text-sky-500">Contact Us</a>
+          <a href="posts.html" class="transition hover:text-sky-500">Posts</a>
+          <a href="freepage.html" class="transition hover:text-sky-500">Free Page</a>
+        </div>
+        <div class="flex items-center gap-4 text-xs text-slate-600 pt-1 border-t border-sky-100">
+          <a href="https://fti.unai.edu" target="_blank" rel="noopener" class="underline transition hover:text-sky-600">FTI UNAI</a>
+          <a href="https://unai.edu" target="_blank" rel="noopener" class="underline transition hover:text-sky-600">Website UNAI</a>
         </div>
       </div>
-      <details class="lg:hidden relative">
-        <summary class="list-none cursor-pointer rounded-lg border px-3 py-2 text-sm font-medium">☰ Menu</summary>
-        <nav aria-label="Navigasi mobile" class="absolute right-0 mt-2 w-60 rounded-xl bg-white p-2 shadow-xl">
-          <a href="#projects" class="block rounded-lg px-3 py-2 hover:bg-[#e6f4fc]">Proyek</a>
-          <a href="#experience" class="block rounded-lg px-3 py-2 hover:bg-[#e6f4fc]">Pengalaman</a>
-          <a href="#portfolio" class="block rounded-lg px-3 py-2 hover:bg-[#e6f4fc]">Hasil Kerja</a>
-          <a href="#about" class="block rounded-lg px-3 py-2 hover:bg-[#e6f4fc]">Tentang</a>
-          <a href="#skills" class="block rounded-lg px-3 py-2 hover:bg-[#e6f4fc]">Keahlian</a>
-          <a href="#contact" class="block rounded-lg px-3 py-2 hover:bg-[#e6f4fc]">Kontak</a>
-        </nav>
-      </details>
-    </div>
-    <nav aria-label="Navigasi utama" class="hidden lg:block border-t border-gray-800 bg-white">
-      <ul class="mx-auto max-w-[1140px] px-4 flex text-xs font-medium">
-        <li class="relative group">
-          <a href="#about" class="block px-4 py-3 hover:text-[#1a9ad7] group-hover:bg-[#e6f4fc]">Tentang ▾</a>
-          <ul class="absolute left-0 top-full hidden group-hover:block group-focus-within:block w-52 rounded-b-xl bg-white p-2 shadow-xl">
-            <li><a href="#about" class="block rounded-lg px-3 py-2 hover:bg-[#e6f4fc]">Profil</a></li>
-            <li><a href="#about" class="block rounded-lg px-3 py-2 hover:bg-[#e6f4fc]">Pendidikan</a></li>
-          </ul>
-        </li>
-        <li><a href="#projects" class="block px-4 py-3 hover:text-[#1a9ad7] hover:bg-[#e6f4fc]">Proyek</a></li>
-        <li><a href="#experience" class="block px-4 py-3 hover:text-[#1a9ad7] hover:bg-[#e6f4fc]">Pengalaman</a></li>
-        <li><a href="#portfolio" class="block px-4 py-3 hover:text-[#1a9ad7] hover:bg-[#e6f4fc]">Hasil Kerja</a></li>
-        <li><a href="#skills" class="block px-4 py-3 hover:text-[#1a9ad7] hover:bg-[#e6f4fc]">Keahlian</a></li>
-        <li><a href="#contact" class="block px-4 py-3 hover:text-[#1a9ad7] hover:bg-[#e6f4fc]">Kontak</a></li>
-      </ul>
     </nav>
   </header>
 
-  <!-- Tombol laporan melayang (desktop) -->
-  <a href="#contact" class="hidden lg:flex fixed right-2 top-1/2 z-40 w-24 flex-col items-center gap-1 rounded-lg border border-[#1a9ad7] bg-white px-2 py-3 text-center text-[11px] font-medium shadow-xl hover:bg-[#e6f4fc]"><span class="text-2xl" aria-hidden="true">🛡️</span>Hubungi Cepat →</a>
-
-  <main id="main">
-    <!-- HERO SLIDER -->
-    <section aria-label="Sorotan" class="mx-auto max-w-[1140px] px-4 pt-6">
-      <div class="relative overflow-hidden rounded-2xl text-white">
-        <div id="track" class="flex transition-transform duration-700">
-          <figure class="relative min-w-full h-[300px] md:h-[380px]">
-           <img src="images/hero-1.jpeg" alt="Lahan Proyek Kemang Raya" class="h-full w-full object-cover object-[center_63%]">
-            <div class="absolute inset-0 bg-[#112a52]/65"></div>
-          </figure>
-          <figure class="min-w-full h-[300px] md:h-[380px] bg-gradient-to-r from-[#1f6fc0] to-[#1a9ad7]"></figure>
-          <figure class="min-w-full h-[300px] md:h-[380px] bg-gradient-to-r from-[#112a52] to-[#0a1830]"></figure>
+  <main id="m" class="max-w-[1140px] mx-auto px-4 xl:pr-28 space-y-14 sm:space-y-16 pt-4">
+    <section>
+      <h1 class="sr-only">Perbankan Berkualitas dan Tepercaya di Indonesia | J Trust Bank</h1>
+      <div class="relative overflow-hidden rounded-2xl bg-slate-900">
+        <img id="hero" src="https://www.jtrustbank.co.id/theme/Site/img/2024/banner/unagi-kurofune-main-banner.jpg" alt="Unagi Kurofune" class="w-full h-44 sm:h-64 md:h-[420px] object-cover transition duration-500">
+        <div class="flex justify-center gap-2 py-2.5 bg-slate-50 border-t border-slate-100">
+          <button type="button" data-idx="0" aria-label="Slide 1" class="dot h-2.5 w-6 rounded-full bg-[#4BAEEA] transition"></button>
+          <button type="button" data-idx="1" aria-label="Slide 2" class="dot h-2.5 w-2.5 rounded-full bg-slate-300 transition"></button>
+          <button type="button" data-idx="2" aria-label="Slide 3" class="dot h-2.5 w-2.5 rounded-full bg-slate-300 transition"></button>
+          <button type="button" data-idx="3" aria-label="Slide 4" class="dot h-2.5 w-2.5 rounded-full bg-slate-300 transition"></button>
+          <button type="button" data-idx="4" aria-label="Slide 5" class="dot h-2.5 w-2.5 rounded-full bg-slate-300 transition"></button>
         </div>
-        <div class="absolute inset-0 flex items-center px-14 md:px-20">
+      </div>
+    </section>
+
+    <section>
+      <h2 class="judul text-2xl sm:text-3xl font-bold text-center">Promo Produk J Trust Bank untuk Nasabah Setia!</h2>
+      <p class="text-center mt-3 sm:mt-4 text-xs sm:text-sm max-w-3xl mx-auto">Program promosi produk bank terbaru kami hadir untuk Anda. Nikmati penawaran istimewa untuk program tabungan, deposito, giro, dan ragam promosi lain dan dapatkan berbagai keuntungan!</p>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8 mt-8 sm:mt-10">
+        <article class="flex flex-col justify-between items-start rounded-xl border border-slate-100 p-3 shadow-sm transition duration-200 hover:shadow-md">
           <div>
-            <h1 class="text-3xl md:text-5xl font-bold mb-3 max-w-2xl">Halo, saya Rahma Hidayanti</h1>
-            <p class="max-w-xl text-white/90 mb-6">Lulusan SMKN 1 Binuang jurusan Multimedia, berpengalaman sebagai Head Administrasi (2023 - 2025).</p>
-            <a href="#projects" class="inline-block rounded-full bg-[#ffc72c] px-6 py-3 font-semibold text-[#112a52] hover:brightness-95">Lihat Proyek →</a>
+            <img src="https://www.jtrustbank.co.id/files/promotions/img_1790045270.jpeg" alt="J Trust Save My Swing" loading="lazy" class="w-full h-40 sm:h-52 object-cover rounded-xl transition duration-200 hover:-translate-y-1">
+            <h3 class="font-bold text-sm sm:text-base mt-3">J Trust Save My Swing</h3>
+            <p class="text-xs sm:text-sm mt-1.5 text-slate-600">Simpan dana di Tabungan Smart Program dan ...</p>
+            <span class="inline-block mt-2 rounded-full bg-sky-50 px-3 py-1.5 text-xs text-sky-700">Berakhir pada 31 Des 2026</span>
+          </div>
+          <div class="mt-3">
+            <a href="https://www.jtrustbank.co.id/files/promotions/file_1790045270.pdf" target="_blank" rel="noopener" class="inline-block py-1 text-xs sm:text-sm font-medium text-sky-600 transition hover:text-sky-400">Selengkapnya →</a>
+          </div>
+        </article>
+
+        <article class="flex flex-col justify-between items-start rounded-xl border border-slate-100 p-3 shadow-sm transition duration-200 hover:shadow-md">
+          <div>
+            <img src="https://www.jtrustbank.co.id/files/promotions/1795405995-437520.jpg" alt="J Trust Luxury Lifestyle" loading="lazy" class="w-full h-40 sm:h-52 object-cover rounded-xl transition duration-200 hover:-translate-y-1">
+            <h3 class="font-bold text-sm sm:text-base mt-3">J Trust Luxury Lifestyle</h3>
+            <p class="text-xs sm:text-sm mt-1.5 text-slate-600">Tempatkan dana Anda dan pilih hadiah premium dari ...</p>
+            <span class="inline-block mt-2 rounded-full bg-sky-50 px-3 py-1.5 text-xs text-sky-700">Berakhir pada 31 Des 2026</span>
+          </div>
+          <div class="mt-3">
+            <a href="https://www.jtrustbank.co.id/files/promotions/1795405996-2684573.pdf" target="_blank" rel="noopener" class="inline-block py-1 text-xs sm:text-sm font-medium text-sky-600 transition hover:text-sky-400">Selengkapnya →</a>
+          </div>
+        </article>
+
+        <article class="flex flex-col justify-between items-start rounded-xl border border-slate-100 p-3 shadow-sm transition duration-200 hover:shadow-md">
+          <div>
+            <img src="https://www.jtrustbank.co.id/files/promotions/1785205736-262128.jpg" alt="Program Giro Prime" loading="lazy" class="w-full h-40 sm:h-52 object-cover rounded-xl transition duration-200 hover:-translate-y-1">
+            <h3 class="font-bold text-sm sm:text-base mt-3">Program Giro Prime</h3>
+            <p class="text-xs sm:text-sm mt-1.5 text-slate-600">Program Giro ...</p>
+            <span class="inline-block mt-2 rounded-full bg-sky-50 px-3 py-1.5 text-xs text-sky-700">Berakhir pada 31 Des 2026</span>
+          </div>
+          <div class="mt-3">
+            <a href="https://www.jtrustbank.co.id/files/promotions/1785205736-1232458.pdf" target="_blank" rel="noopener" class="inline-block py-1 text-xs sm:text-sm font-medium text-sky-600 transition hover:text-sky-400">Selengkapnya →</a>
+          </div>
+        </article>
+
+        <article class="flex flex-col justify-between items-start rounded-xl border border-slate-100 p-3 shadow-sm transition duration-200 hover:shadow-md">
+          <div>
+            <img src="https://www.jtrustbank.co.id/files/promotions/1785920358-502201.jpg" alt="Tabungan Rencana Berhadiah" loading="lazy" class="w-full h-40 sm:h-52 object-cover rounded-xl transition duration-200 hover:-translate-y-1">
+            <h3 class="font-bold text-sm sm:text-base mt-3">Tabungan Rencana Berhadiah</h3>
+            <p class="text-xs sm:text-sm mt-1.5 text-slate-600">Nabung di Tabungan Rencana J Trust Bank dan raih ...</p>
+            <span class="inline-block mt-2 rounded-full bg-sky-50 px-3 py-1.5 text-xs text-sky-700">Berakhir pada 31 Des 2026</span>
+          </div>
+          <div class="mt-3">
+            <a href="https://www.jtrustbank.co.id/files/promotions/1785920358-265253.pdf" target="_blank" rel="noopener" class="inline-block py-1 text-xs sm:text-sm font-medium text-sky-600 transition hover:text-sky-400">Selengkapnya →</a>
+          </div>
+        </article>
+      </div>
+      <div class="text-center mt-8">
+        <a href="https://www.jtrustbank.co.id/id/promotions" target="_blank" rel="noopener" class="inline-block px-6 py-3 rounded-full bg-[#4BAEEA] text-white text-sm transition duration-200 hover:bg-sky-600 active:scale-95">Lihat Semua Promo →</a>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="judul text-2xl sm:text-3xl font-bold text-center">Berita &amp; Artikel</h2>
+      <div class="mt-6 rounded-2xl bg-[#4BAEEA] p-4 sm:p-6">
+        <div class="flex justify-between items-center text-white mb-3">
+          <h3 class="font-bold text-lg">Market Update</h3>
+          <div>
+            <button id="prev" aria-label="Previous" class="w-10 h-10 rounded-full bg-white/20 transition duration-200 hover:bg-white/40 active:scale-95">‹</button>
+            <button id="next" aria-label="Next" class="w-10 h-10 rounded-full bg-white/20 transition duration-200 hover:bg-white/40 active:scale-95">›</button>
           </div>
         </div>
-        <button id="prev" aria-label="Slide sebelumnya" class="absolute left-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-white/80 text-gray-900 hover:bg-white">‹</button>
-        <button id="next" aria-label="Slide berikutnya" class="absolute right-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-white/80 text-gray-900 hover:bg-white">›</button>
-        <div id="dots" class="absolute bottom-4 inset-x-0 flex justify-center gap-2"></div>
-      </div>
-    </section>
-
-    <!-- PROMO LIST = PROYEK -->
-    <section id="projects" class="mt-14 bg-white py-12">
-      <div class="mx-auto max-w-[1140px] px-4">
-        <div class="mx-auto max-w-3xl text-center mb-8">
-          <h2 class="text-2xl md:text-3xl font-bold bg-gradient-to-r from-[#1a9ad7] to-[#1a9ad7] bg-clip-text text-transparent mb-3">Proyek yang Saya Pegang</h2>
-          <p class="text-gray-600">Pernah memegang 4 proyek sekaligus selama menjadi Head Administrasi.</p>
-        </div>
-        <ul class="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
-          <li class="flex flex-col rounded-2xl bg-white p-3 shadow-sm md:p-4"><img src="images/proyek-1.jpeg" alt="Tanah Kavling Kemang Raya Loa Buah" class="mb-3 h-28 w-full rounded-lg object-cover md:h-36"><h3 class="font-semibold">Tanah Kavling Kemang Raya Loa Buah</h3><p class="my-1 text-sm text-gray-600">Proyek tanah kavling yang saya pegang bersamaan dengan proyek lainnya.</p><p class="mb-3 text-xs text-gray-500">Selama menjabat</p><a href="#" class="mt-auto text-sm font-semibold text-[#1a9ad7] hover:underline">Selengkapnya →</a></li>
-          <li class="flex flex-col rounded-2xl bg-white p-3 shadow-sm md:p-4"><img src="images/proyek-2.jpeg" alt="Tanah Kavling Kemang Raya Pesona Mahakam" class="mb-3 h-28 w-full rounded-lg object-cover md:h-36"><h3 class="font-semibold">Tanah Kavling Kemang Raya Pesona Mahakam</h3><p class="my-1 text-sm text-gray-600">Proyek tanah kavling yang saya pegang bersamaan dengan proyek lainnya.</p><p class="mb-3 text-xs text-gray-500">Selama menjabat</p><a href="#" class="mt-auto text-sm font-semibold text-[#1a9ad7] hover:underline">Selengkapnya →</a></li>
-          <li class="flex flex-col rounded-2xl bg-white p-3 shadow-sm md:p-4"><img src="images/proyek-3.jpeg" alt="Tanah Kavling Kemang Raya Perjuangan" class="mb-3 h-28 w-full rounded-lg object-cover md:h-36"><h3 class="font-semibold">Tanah Kavling Kemang Raya Perjuangan</h3><p class="my-1 text-sm text-gray-600">Proyek tanah kavling yang saya pegang bersamaan dengan proyek lainnya.</p><p class="mb-3 text-xs text-gray-500">Selama menjabat</p><a href="#" class="mt-auto text-sm font-semibold text-[#1a9ad7] hover:underline">Selengkapnya →</a></li>
-          <li class="flex flex-col rounded-2xl bg-white p-3 shadow-sm md:p-4"><img src="images/proyek-4.jpeg" alt="Tanah Kavling Kemang Raya Simpang Pasir" class="mb-3 h-28 w-full rounded-lg object-cover md:h-36"><h3 class="font-semibold">Tanah Kavling Kemang Raya Simpang Pasir</h3><p class="my-1 text-sm text-gray-600">Proyek tanah kavling yang saya pegang bersamaan dengan proyek lainnya.</p><p class="mb-3 text-xs text-gray-500">Selama menjabat</p><a href="#" class="mt-auto text-sm font-semibold text-[#1a9ad7] hover:underline">Selengkapnya →</a></li>
-        </ul>
-        <p class="mt-8 text-center"><a href="#" class="inline-flex items-center gap-2 rounded-full bg-[#1a9ad7] px-6 py-3 font-semibold text-white hover:bg-[#112a52]">Lihat Semua Proyek →</a></p>
-      </div>
-    </section>
-
-    <!-- BERITA & ARTIKEL = PENGALAMAN KERJA -->
-    <section id="experience" class="py-12">
-      <div class="mx-auto max-w-[1140px] px-4">
-        <h2 class="mb-6 text-center text-2xl md:text-3xl font-bold text-[#1a9ad7]">Pengalaman Kerja</h2>
-        <div class="mb-8 rounded-2xl bg-[#1a9ad7] p-4">
-          <h3 class="mb-3 font-semibold text-white">Sorotan Karier</h3>
-          <ul class="flex gap-3 overflow-x-auto">
-            <li class="min-w-[220px] flex-1 rounded-xl bg-white p-3 text-sm"><p class="font-medium">Head Administrasi</p><p class="text-xs text-gray-500">Lihat →</p></li>
-            <li class="min-w-[220px] flex-1 rounded-xl bg-white p-3 text-sm"><p class="font-medium">Juli 2023 - Agustus 2025</p><p class="text-xs text-gray-500">Lihat →</p></li>
-            <li class="min-w-[220px] flex-1 rounded-xl bg-white p-3 text-sm"><p class="font-medium">Sekitar 2 tahun</p><p class="text-xs text-gray-500">Lihat →</p></li>
-          </ul>
-        </div>
-        <div id="newsTabs" class="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filter pengalaman kerja">
-          <button data-f="all" aria-pressed="true" class="tab rounded-full border border-[#1a9ad7] px-5 py-2 text-sm font-medium text-[#1a9ad7] aria-pressed:bg-[#2b78a8] aria-pressed:border-[#2b78a8] aria-pressed:text-white">Semua</button>
-          <button data-f="Jabatan" aria-pressed="false" class="tab rounded-full border border-[#1a9ad7] px-5 py-2 text-sm font-medium text-[#1a9ad7] aria-pressed:bg-[#2b78a8] aria-pressed:border-[#2b78a8] aria-pressed:text-white">Jabatan</button>
-          <button data-f="Tugas" aria-pressed="false" class="tab rounded-full border border-[#1a9ad7] px-5 py-2 text-sm font-medium text-[#1a9ad7] aria-pressed:bg-[#2b78a8] aria-pressed:border-[#2b78a8] aria-pressed:text-white">Tugas</button>
-        </div>
-        <ul id="newsGrid" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <li data-cat="Jabatan"><article class="h-full overflow-hidden rounded-2xl border hover:shadow-lg transition"><img src="images/pengalaman-1.jpeg" alt="Head Administrasi" class="h-40 w-full object-cover"><div class="p-5"><p class="mb-2 flex justify-between text-xs"><span class="font-semibold text-[#1a9ad7]">Jabatan</span><span class="text-gray-500">Juli 2023 - Agustus 2025</span></p><h3 class="mb-2 font-semibold">Head Administrasi</h3><p class="mb-3 text-sm text-gray-600">PT Ras Khami Sukses, selama sekitar 2 tahun.</p><a href="#" class="text-sm font-semibold text-[#1a9ad7] hover:underline">Selengkapnya →</a></div></article></li>
-          <li data-cat="Tugas"><article class="h-full overflow-hidden rounded-2xl border hover:shadow-lg transition"><img src="images/pengalaman-2.jpeg" alt="Pengurusan Berkas &amp; Legalitas Tanah" class="h-40 w-full object-cover object-top"><div class="p-5"><p class="mb-2 flex justify-between text-xs"><span class="font-semibold text-[#1a9ad7]">Tugas</span><span class="text-gray-500">Juli 2023 - Agustus 2025</span></p><h3 class="mb-2 font-semibold">Pengurusan Berkas &amp; Legalitas Tanah</h3><p class="mb-3 text-sm text-gray-600">Mengerjakan berkas-berkas administrasi, misalnya pengurusan legalitas tanah.</p><a href="#" class="text-sm font-semibold text-[#1a9ad7] hover:underline">Selengkapnya →</a></div></article></li>
-          <li data-cat="Tugas"><article class="h-full overflow-hidden rounded-2xl border hover:shadow-lg transition"><img src="images/keuangan.jpg" alt="Pencatatan Keuangan" class="h-40 w-full object-cover"><div class="p-5"><p class="mb-2 flex justify-between text-xs"><span class="font-semibold text-[#1a9ad7]">Tugas</span><span class="text-gray-500">Juli 2023 - Agustus 2025</span></p><h3 class="mb-2 font-semibold">Pencatatan Keuangan</h3><p class="mb-3 text-sm text-gray-600">Menginput data pemasukan dan pengeluaran perusahaan.</p><a href="#" class="text-sm font-semibold text-[#1a9ad7] hover:underline">Selengkapnya →</a></div></article></li>
-          <li data-cat="Tugas"><article class="h-full overflow-hidden rounded-2xl border hover:shadow-lg transition"><img src="images/pengalaman-4.jpeg" alt="Pelayanan Konsumen" class="h-40 w-full object-cover"><div class="p-5"><p class="mb-2 flex justify-between text-xs"><span class="font-semibold text-[#1a9ad7]">Tugas</span><span class="text-gray-500">Juli 2023 - Agustus 2025</span></p><h3 class="mb-2 font-semibold">Pelayanan Konsumen</h3><p class="mb-3 text-sm text-gray-600">Melayani dan membantu kebutuhan konsumen.</p><a href="#" class="text-sm font-semibold text-[#1a9ad7] hover:underline">Selengkapnya →</a></div></article></li>
-          <li data-cat="Tugas"><article class="h-full overflow-hidden rounded-2xl border hover:shadow-lg transition"><img src="images/mitra.jpg" alt="Pendampingan Klien &amp; Mitra" class="h-40 w-full object-cover object-[center_55%]"><div class="p-5"><p class="mb-2 flex justify-between text-xs"><span class="font-semibold text-[#1a9ad7]">Tugas</span><span class="text-gray-500">Juli 2023 - Agustus 2025</span></p><h3 class="mb-2 font-semibold">Pendampingan Klien &amp; Mitra</h3><p class="mb-3 text-sm text-gray-600">Sesekali mendampingi atasan menemui klien dan mitra bisnis.</p><a href="#" class="text-sm font-semibold text-[#1a9ad7] hover:underline">Selengkapnya →</a></div></article></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- MERCHANT = TUGAS & HASIL KERJA -->
-    <section id="portfolio" class="py-12">
-      <div class="mx-auto max-w-[1140px] px-4">
-        <h2 class="mb-2 text-center text-2xl md:text-3xl font-bold text-[#1a9ad7]">Tugas &amp; Hasil Kerja</h2>
-        <p class="mx-auto mb-8 max-w-2xl text-center text-gray-600">Tugas utama saya selama menjadi Head Administrasi di PT Ras Khami Sukses.</p>
-        <ul class="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
-          <li><a href="#" class="block"><img src="images/hasil-1.jpeg" alt="Berkas &amp; Legalitas Tanah" class="mb-3 aspect-[3/4] w-full rounded-xl object-cover"><p class="font-semibold">Berkas &amp; Legalitas Tanah</p><p class="text-sm text-gray-500">Periode 2023 - 2025</p></a></li>
-          <li><a href="#" class="block"><img src="images/hasil-2.jpeg" alt="Pencatatan Keuangan" class="mb-3 aspect-[3/4] w-full rounded-xl object-cover"><p class="font-semibold">Pencatatan Keuangan</p><p class="text-sm text-gray-500">Periode 2023 - 2025</p></a></li>
-          <li><a href="#" class="block"><img src="images/hasil-3.jpeg" alt="Pelayanan Konsumen" class="mb-3 aspect-[3/4] w-full rounded-xl object-cover object-center"><p class="font-semibold">Pelayanan Konsumen</p><p class="text-sm text-gray-500">Periode 2023 - 2025</p></a></li>
-          <li><a href="#" class="block"><img src="images/hasil-4.jpeg" alt="Klien &amp; Mitra Bisnis" class="mb-3 aspect-[3/4] w-full rounded-xl object-cover"><p class="font-semibold">Klien &amp; Mitra Bisnis</p><p class="text-sm text-gray-500">Periode 2023 - 2025</p></a></li>
-        </ul>
-        <p class="mt-8 text-center"><a href="#experience" class="inline-flex items-center gap-2 rounded-full bg-[#1a9ad7] px-6 py-3 text-sm font-semibold text-white hover:bg-[#2b78a8]">Lihat Pengalaman Lainnya →</a></p>
-      </div>
-    </section>
-
-    <!-- KARTU FITUR = TENTANG -->
-    <section id="about" class="py-6">
-      <div class="mx-auto max-w-[1140px] px-4">
-        <h2 class="sr-only">Tentang Saya</h2>
-        <ul class="grid grid-cols-2 gap-4">
-          <li class="relative flex overflow-hidden rounded-2xl p-5 text-white bg-[#2b78a8]"><div class="relative z-10 flex flex-col md:w-3/5"><h3 class="mb-2 text-lg font-semibold leading-tight">Profil Singkat</h3><p class="mb-4 hidden text-xs text-white/90 md:block">Rahma Hidayanti, Head Administrasi 2023 - 2025.</p><a href="#about" class="mt-auto inline-block self-start rounded-full bg-[#ffe566] px-4 py-1.5 text-xs font-semibold text-[#112a52] hover:brightness-95">Pelajari →</a></div><div role="img" aria-label="Ilustrasi Profil Singkat" class="absolute bottom-0 right-0 hidden h-3/4 w-2/5 rounded-tl-full bg-white/20 md:block"></div></li>
-          <li class="relative flex overflow-hidden rounded-2xl p-5 text-white bg-[#14b0b5]"><div class="relative z-10 flex flex-col md:w-3/5"><h3 class="mb-2 text-lg font-semibold leading-tight">Pendidikan</h3><p class="mb-4 hidden text-xs text-white/90 md:block">SMKN 1 Binuang, jurusan Multimedia (2022).</p><a href="#about" class="mt-auto inline-block self-start rounded-full bg-[#ffe566] px-4 py-1.5 text-xs font-semibold text-[#112a52] hover:brightness-95">Pelajari →</a></div><div role="img" aria-label="Ilustrasi Pendidikan" class="absolute bottom-0 right-0 hidden h-3/4 w-2/5 rounded-tl-full bg-white/20 md:block"></div></li>
-          <li class="relative flex overflow-hidden rounded-2xl p-5 text-white bg-[#9b7fd0]"><div class="relative z-10 flex flex-col md:w-3/5"><h3 class="mb-2 text-lg font-semibold leading-tight">Pengalaman Kerja</h3><p class="mb-4 hidden text-xs text-white/90 md:block">Head Administrasi di PT Ras Khami Sukses, Juli 2023 - Agustus 2025.</p><a href="#experience" class="mt-auto inline-block self-start rounded-full bg-[#ffe566] px-4 py-1.5 text-xs font-semibold text-[#112a52] hover:brightness-95">Pelajari →</a></div><div role="img" aria-label="Ilustrasi Pengalaman Kerja" class="absolute bottom-0 right-0 hidden h-3/4 w-2/5 rounded-tl-full bg-white/20 md:block"></div></li>
-          <li class="relative flex overflow-hidden rounded-2xl p-5 text-white bg-[#3aa7e0]"><div class="relative z-10 flex flex-col md:w-3/5"><h3 class="mb-2 text-lg font-semibold leading-tight">Keahlian</h3><p class="mb-4 hidden text-xs text-white/90 md:block">Komunikasi, Excel, Word, kerja sama tim.</p><a href="#skills" class="mt-auto inline-block self-start rounded-full bg-[#ffe566] px-4 py-1.5 text-xs font-semibold text-[#112a52] hover:brightness-95">Pelajari →</a></div><div role="img" aria-label="Ilustrasi Keahlian" class="absolute bottom-0 right-0 hidden h-3/4 w-2/5 rounded-tl-full bg-white/20 md:block"></div></li>
-          <li class="relative flex overflow-hidden rounded-2xl p-5 text-white bg-[#2b78a8]"><div class="relative z-10 flex flex-col md:w-3/5"><h3 class="mb-2 text-lg font-semibold leading-tight">Pimpin Proyek</h3><p class="mb-4 hidden text-xs text-white/90 md:block">Pernah memegang 4 proyek sekaligus.</p><a href="#projects" class="mt-auto inline-block self-start rounded-full bg-[#ffe566] px-4 py-1.5 text-xs font-semibold text-[#112a52] hover:brightness-95">Pelajari →</a></div><div role="img" aria-label="Ilustrasi Pimpin Proyek" class="absolute bottom-0 right-0 hidden h-3/4 w-2/5 rounded-tl-full bg-white/20 md:block"></div></li>
-          <li class="relative flex overflow-hidden rounded-2xl p-5 text-white bg-[#14b0b5]"><div class="relative z-10 flex flex-col md:w-3/5"><h3 class="mb-2 text-lg font-semibold leading-tight">Hubungi Saya</h3><p class="mb-4 hidden text-xs text-white/90 md:block">Email, telepon, dan lokasi.</p><a href="#contact" class="mt-auto inline-block self-start rounded-full bg-[#ffe566] px-4 py-1.5 text-xs font-semibold text-[#112a52] hover:brightness-95">Pelajari →</a></div><div role="img" aria-label="Ilustrasi Hubungi Saya" class="absolute bottom-0 right-0 hidden h-3/4 w-2/5 rounded-tl-full bg-white/20 md:block"></div></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- BANNER KONTAK -->
-    <section id="contact" class="py-6">
-      <div class="mx-auto max-w-[1140px] px-4">
-        <div class="relative flex items-center overflow-hidden rounded-2xl bg-gradient-to-r from-[#e6f4fc] via-[#eef7fd] to-[#d4ecfa] text-[#112a52] md:h-[320px]">
-          <img src="images/kontak.jpeg" alt="Foto kontak" class="hidden md:block absolute right-0 top-0 h-full w-3/5 object-cover object-[center_50%] [mask-image:linear-gradient(to_right,transparent_0%,black_30%)]">
-          <div class="relative z-10 p-8 md:w-3/5 md:px-14 md:py-10">
-            <h2 class="mb-3 text-xl md:text-2xl font-semibold">Hubungi Saya</h2>
-            <p class="mb-5 max-w-md text-sm text-gray-700">Punya pertanyaan atau ingin bekerja sama? Hubungi saya di 083150524419.</p>
-            <a href="mailto:2581036@unai.edu" class="inline-block rounded-full bg-[#ffe566] px-6 py-2.5 text-sm font-semibold hover:brightness-95">Kirim Pesan →</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- KURS = KEAHLIAN -->
-    <section id="skills" class="py-12">
-      <div class="mx-auto grid max-w-[1140px] gap-8 px-4 lg:grid-cols-2">
-        <div>
-          <h2 class="mb-2 text-xl md:text-2xl font-semibold text-[#1a9ad7]">Tingkat Keahlian</h2>
-          <p class="mb-6 text-gray-600">Lihat tingkat keahlian saya di sini.</p>
-          
-          <!-- Ilustrasi Keahlian -->
-          <div class="relative hidden h-64 w-full items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#1a9ad7] via-[#3eb2e8] to-[#74ccf4] p-6 shadow-sm md:flex">
-            <div class="absolute -left-8 -top-8 h-32 w-32 rounded-full bg-white/15"></div>
-            <div class="absolute -bottom-10 -right-6 h-40 w-40 rounded-full bg-white/15"></div>
-
-            <div class="relative z-10 flex w-full max-w-[300px] flex-col items-center">
-              <div class="w-56 rounded-t-xl border-4 border-[#112a52] bg-white p-3 shadow-lg">
-                <div class="mb-2 flex items-center gap-1.5">
-                  <span class="h-2 w-2 rounded-full bg-red-400"></span>
-                  <span class="h-2 w-2 rounded-full bg-yellow-400"></span>
-                  <span class="h-2 w-2 rounded-full bg-green-400"></span>
-                </div>
-                <div class="space-y-1.5">
-                  <div class="h-2.5 w-3/4 rounded bg-[#1a9ad7]/30"></div>
-                  <div class="grid grid-cols-3 gap-1">
-                    <div class="h-6 rounded bg-emerald-100 p-1 text-[8px] font-bold text-emerald-700">XLSX</div>
-                    <div class="h-6 rounded bg-blue-100 p-1 text-[8px] font-bold text-blue-700">DOCX</div>
-                    <div class="h-6 rounded bg-amber-100 p-1 text-[8px] font-bold text-amber-700">ARSIP</div>
-                  </div>
-                  <div class="h-2 w-full rounded bg-gray-100"></div>
-                  <div class="h-2 w-5/6 rounded bg-gray-100"></div>
-                </div>
-              </div>
-              <div class="h-2.5 w-64 rounded-b-lg bg-[#112a52]"></div>
-
-              <div class="absolute -left-3 top-6 flex items-center gap-2 rounded-xl border border-blue-100 bg-white px-3 py-2 shadow-md">
-                <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-100 text-xs font-bold text-emerald-700">📊</span>
-                <div>
-                  <p class="text-[10px] font-bold text-[#112a52]">Administrasi</p>
-                  <p class="text-[9px] text-emerald-600">Excel &amp; Legalitas</p>
-                </div>
-              </div>
-
-              <div class="absolute -right-3 bottom-3 flex items-center gap-2 rounded-xl border border-blue-100 bg-white px-3 py-2 shadow-md">
-                <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-100 text-xs font-bold text-amber-700">🎨</span>
-                <div>
-                  <p class="text-[10px] font-bold text-[#112a52]">Multimedia</p>
-                  <p class="text-[9px] text-[#1a9ad7]">Desain &amp; Dokumen</p>
-                </div>
+        <div id="mu" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 [&>*:nth-child(n+4)]:hidden">
+          <article class="bg-white rounded-lg overflow-hidden">
+            <img src="https://www.jtrustbank.co.id/files/pages/1796820499-144467.jpg" alt="Market Update 9 Des 2026" loading="lazy" class="w-full aspect-[16/7] object-cover">
+            <div class="p-3 text-sm">
+              <p class="font-medium">Market Update 9 Des 2026</p>
+              <div class="flex justify-between items-center mt-2">
+                <span class="text-xs text-sky-500">09 Dec 2026</span>
+                <a href="https://www.jtrustbank.co.id/market_update/market-update-9-des-2026" target="_blank" rel="noopener" class="rounded bg-[#4BAEEA] text-white px-3 py-1.5 text-xs transition hover:bg-sky-600">Lihat →</a>
               </div>
             </div>
-          </div>
-        </div>
+          </article>
 
-        <div class="rounded-lg border border-[#1a9ad7] bg-white p-4">
-          <p class="mb-3 flex items-center justify-between text-sm"><span class="font-semibold text-[#1a9ad7]">Pembaruan 29 Nov 2026</span><a href="#" class="hidden font-semibold text-[#1a9ad7] hover:underline md:inline">Selengkapnya →</a></p>
-          <div id="skTabs" class="mb-3 flex gap-2" role="group" aria-label="Kategori keahlian">
-            <button data-p="p1" aria-pressed="true" class="sk border px-4 py-1.5 text-xs aria-pressed:bg-[#2b78a8] aria-pressed:text-white aria-pressed:border-[#2b78a8] border-[#2b78a8] text-[#2b78a8]">Teknis</button>
-            <button data-p="p2" aria-pressed="false" class="sk border px-4 py-1.5 text-xs aria-pressed:bg-[#2b78a8] aria-pressed:text-white aria-pressed:border-[#2b78a8] border-[#6ab04c] text-[#6ab04c]">Soft Skill</button>
-            <button data-p="p3" aria-pressed="false" class="sk border px-4 py-1.5 text-xs aria-pressed:bg-[#2b78a8] aria-pressed:text-white aria-pressed:border-[#2b78a8] border-[#8e7cc3] text-[#8e7cc3]">Pendidikan</button>
+          <article class="bg-white rounded-lg overflow-hidden">
+            <img src="https://www.jtrustbank.co.id/files/pages/1796735159-148083.jpg" alt="Market Update 8 Des 2026" loading="lazy" class="w-full aspect-[16/7] object-cover">
+            <div class="p-3 text-sm">
+              <p class="font-medium">Market Update 8 Des 2026</p>
+              <div class="flex justify-between items-center mt-2">
+                <span class="text-xs text-sky-500">08 Dec 2026</span>
+                <a href="https://www.jtrustbank.co.id/market_update/market-update-8-des-2026" target="_blank" rel="noopener" class="rounded bg-[#4BAEEA] text-white px-3 py-1.5 text-xs transition hover:bg-sky-600">Lihat →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-lg overflow-hidden">
+            <img src="https://www.jtrustbank.co.id/files/pages/1796641865-121471.jpg" alt="Market Update 7 Des 2026" loading="lazy" class="w-full aspect-[16/7] object-cover">
+            <div class="p-3 text-sm">
+              <p class="font-medium">Market Update 7 Des 2026</p>
+              <div class="flex justify-between items-center mt-2">
+                <span class="text-xs text-sky-500">07 Dec 2026</span>
+                <a href="https://www.jtrustbank.co.id/market_update/market-update-7-des-2026" target="_blank" rel="noopener" class="rounded bg-[#4BAEEA] text-white px-3 py-1.5 text-xs transition hover:bg-sky-600">Lihat →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-lg overflow-hidden">
+            <img src="https://www.jtrustbank.co.id/files/pages/1796378663-135985.jpg" alt="Market Update 4 Des 2026" loading="lazy" class="w-full aspect-[16/7] object-cover">
+            <div class="p-3 text-sm">
+              <p class="font-medium">Market Update 4 Des 2026</p>
+              <div class="flex justify-between items-center mt-2">
+                <span class="text-xs text-sky-500">04 Dec 2026</span>
+                <a href="https://www.jtrustbank.co.id/market_update/market-update-4-des-2026" target="_blank" rel="noopener" class="rounded bg-[#4BAEEA] text-white px-3 py-1.5 text-xs transition hover:bg-sky-600">Lihat →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-center my-8 text-sm">
+        <button data-t="all" class="tab px-4 py-3 border-b-2 border-sky-400 text-sky-500 font-medium transition">Semua</button>
+        <button data-t="k" class="tab px-4 py-3 border-b-2 border-slate-100 transition">Berita Korporasi</button>
+        <button data-t="c" class="tab px-4 py-3 border-b-2 border-slate-100 transition">CSR</button>
+        <button data-t="i" class="tab px-4 py-3 border-b-2 border-slate-100 transition">Informasi</button>
+        <button data-t="m" class="tab px-4 py-3 border-b-2 border-slate-100 transition">Market Update</button>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <article data-c="k" class="kartu flex flex-col justify-between rounded-xl border p-1 transition duration-200 hover:shadow-lg">
+          <div>
+            <img src="images/foto-artikel-1.jpg.jpeg" onerror="this.onerror=null;this.src='https://www.jtrustbank.co.id/files/pages/1794900657-210677.jpg'" alt="Foto Pribadi Mahasiswa — Artikel 1" loading="lazy" class="w-full aspect-[8/5] object-cover object-[50%_15%] rounded-lg">
+            <div class="p-4">
+              <div class="flex justify-between gap-2 text-xs">
+                <span class="text-sky-600 font-medium">Berita Korporasi</span>
+                <span class="text-blue-600">17 Nov 2026</span>
+              </div>
+              <h3 class="font-bold my-3 hover:text-sky-500">Pengumuman Resmi Pemenang J Trust Bank Cosplay Photo Contest di Acara Jak-Japan Matsuri 2026</h3>
+            </div>
           </div>
-          <div class="overflow-x-auto">
-            <table id="p1" class="w-full text-left text-sm"><caption class="sr-only">Keahlian teknis</caption><thead><tr class="border-b-2 border-gray-800"><th scope="col" class="py-2">Keahlian</th><th scope="col" class="py-2">Keterangan</th></tr></thead><tbody class="[&>tr]:border-b [&>tr]:border-gray-800"><tr><td class="py-2 pr-3">Microsoft Excel</td><td class="py-2">Pencatatan pemasukan dan pengeluaran</td></tr><tr><td class="py-2 pr-3">Microsoft Word</td><td class="py-2">Penyusunan berkas dan dokumen</td></tr><tr><td class="py-2 pr-3">Pengurusan Berkas</td><td class="py-2">Termasuk legalitas tanah</td></tr><tr><td class="py-2 pr-3">Multimedia</td><td class="py-2">Lulusan SMK jurusan Multimedia</td></tr></tbody></table>
-            <table id="p2" class="hidden w-full text-left text-sm"><caption class="sr-only">Soft skill</caption><thead><tr class="border-b-2 border-gray-800"><th scope="col" class="py-2">Keahlian</th><th scope="col" class="py-2">Keterangan</th></tr></thead><tbody class="[&>tr]:border-b [&>tr]:border-gray-800"><tr><td class="py-2 pr-3">Komunikasi</td><td class="py-2">Dengan konsumen dan klien</td></tr><tr><td class="py-2 pr-3">Kerja Sama Tim</td><td class="py-2">Bekerja sama antar tim</td></tr><tr><td class="py-2 pr-3">Kepemimpinan Proyek</td><td class="py-2">Pernah memegang 4 proyek sekaligus</td></tr></tbody></table>
-            <table id="p3" class="hidden w-full text-left text-sm"><caption class="sr-only">Pendidikan</caption><thead><tr class="border-b-2 border-gray-800"><th scope="col" class="py-2">Sekolah</th><th scope="col" class="py-2">Keterangan</th></tr></thead><tbody class="[&>tr]:border-b [&>tr]:border-gray-800"><tr><td class="py-2 pr-3">SMKN 1 Binuang</td><td class="py-2">Jurusan Multimedia, lulus 2022</td></tr></tbody></table>
+          <div class="px-4 pb-4">
+            <a href="biodata.html" class="inline-block py-1 text-sm text-sky-600 transition hover:text-sky-400">Selengkapnya →</a>
           </div>
+        </article>
+
+        <article data-c="k" class="kartu flex flex-col justify-between rounded-xl border p-1 transition duration-200 hover:shadow-lg">
+          <div>
+           <img src="images/foto-artikel-2.jpg.jpg" onerror="this.onerror=null;this.src='https://www.jtrustbank.co.id/files/pages/1794900657-210677.jpg'" alt="Foto Pribadi Mahasiswa — Artikel 2" loading="lazy" class="w-full aspect-[8/5] object-cover object-[50%_60%] rounded-lg">
+            <div class="p-4">
+              <div class="flex justify-between gap-2 text-xs">
+                <span class="text-sky-600 font-medium">Berita Korporasi</span>
+                <span class="text-blue-600">12 Nov 2026</span>
+              </div>
+              <h3 class="font-bold my-3 hover:text-sky-500">Dari Promo Tabungan hingga Cosplay Photo Contest, J Trust Bank Ramaikan Jak-Japan Matsuri 2026</h3>
+            </div>
+          </div>
+          <div class="px-4 pb-4">
+            <a href="https://www.jtrustbank.co.id/corporate/dari-promo-tabungan-hingga-cosplay-photo-contest-j-trust-bank-ramaikan-jak-japan-matsuri-2026" target="_blank" rel="noopener" class="inline-block py-1 text-sm text-sky-600 transition hover:text-sky-400">Selengkapnya →</a>
+          </div>
+        </article>
+
+        <article data-c="m" class="kartu flex flex-col justify-between rounded-xl border p-1 transition duration-200 hover:shadow-lg">
+          <div>
+            <img src="images/foto-artikel-3.jpg.jpeg" onerror="this.onerror=null;this.src='https://www.jtrustbank.co.id/files/pages/1794900657-210677.jpg'" alt="Foto Pribadi Mahasiswa — Artikel 3" loading="lazy" class="w-full aspect-[8/5] object-cover object-top rounded-lg">
+            <div class="p-4">
+              <div class="flex justify-between gap-2 text-xs">
+                <span class="text-sky-600 font-medium">Market Update</span>
+                <span class="text-blue-600">10 Dec 2026</span>
+              </div>
+              <h3 class="font-bold my-3 hover:text-sky-500">J Trust Bank Menyelenggarakan Pemutaran Animasi Orisinal dan Kegiatan Dukungan Pembelajaran untuk Menumbuhkan Nilai-Nilai Moral di TK dan SD di Wilayah Tangerang</h3>
+            </div>
+          </div>
+          <div class="px-4 pb-4">
+            <a href="https://www.jtrustbank.co.id/press_release/j-trust-bank-menyelenggarakan-pemutaran-animasi-orisinal-dan-kegiatan-dukungan-pembelajaran-untuk-menumbuhkan-nilai-nilai-moral-di-tk-dan-sd-di-wilayah-tangerang" target="_blank" rel="noopener" class="inline-block py-1 text-sm text-sky-600 transition hover:text-sky-400">Selengkapnya →</a>
+          </div>
+        </article>
+
+        <article data-c="c" class="kartu flex flex-col justify-between rounded-xl border p-1 transition duration-200 hover:shadow-lg">
+          <div>
+            <img src="https://www.jtrustbank.co.id/files/pages/1796616416-437588.png" alt="J Trust Bank dan YPAC Jakarta Bersinergi Mendorong Literasi Keuangan yang Inklusif" loading="lazy" class="w-full aspect-[8/5] object-cover rounded-lg">
+            <div class="p-4">
+              <div class="flex justify-between gap-2 text-xs">
+                <span class="text-lime-600 font-medium">CSR (J Trust Bank Peduli)</span>
+                <span class="text-blue-600">18 Nov 2026</span>
+              </div>
+              <h3 class="font-bold my-3 hover:text-sky-500">J Trust Bank dan YPAC Jakarta Bersinergi Mendorong Literasi Keuangan yang Inklusif</h3>
+            </div>
+          </div>
+          <div class="px-4 pb-4">
+            <a href="https://www.jtrustbank.co.id/csr/j-trust-bank-dan-ypac-jakarta-bersinergi-mendorong-literasi-keuangan-yang-inklusif" target="_blank" rel="noopener" class="inline-block py-1 text-sm text-sky-600 transition hover:text-sky-400">Selengkapnya →</a>
+          </div>
+        </article>
+
+        <article data-c="c" class="kartu flex flex-col justify-between rounded-xl border p-1 transition duration-200 hover:shadow-lg">
+          <div>
+            <img src="https://www.jtrustbank.co.id/files/pages/1792568323-270568.png" alt="Bank J Trust Melaksanakan Proyek Kemanusiaan Melalui Kegiatan Donor Darah Setetes Darah, Sejuta Harapan: Kegiatan CSR untuk Pencapaian SDGs" loading="lazy" class="w-full aspect-[8/5] object-cover rounded-lg">
+            <div class="p-4">
+              <div class="flex justify-between gap-2 text-xs">
+                <span class="text-lime-600 font-medium">CSR (J Trust Bank Peduli)</span>
+                <span class="text-blue-600">14 Oct 2026</span>
+              </div>
+              <h3 class="font-bold my-3 hover:text-sky-500">Bank J Trust Melaksanakan Proyek Kemanusiaan Melalui Kegiatan Donor Darah "Setetes Darah, Sejuta Harapan": Kegiatan CSR untuk Pencapaian SDGs</h3>
+            </div>
+          </div>
+          <div class="px-4 pb-4">
+            <a href="https://www.jtrustbank.co.id/csr/bank-j-trust-melaksanakan-proyek-kemanusiaan-melalui-kegiatan-donor-darah-setetes-darah-sejuta-harapan-kegiatan-csr-untuk-pencapaian-sdgs" target="_blank" rel="noopener" class="inline-block py-1 text-sm text-sky-600 transition hover:text-sky-400">Selengkapnya →</a>
+          </div>
+        </article>
+
+        <article data-c="i" class="kartu flex flex-col justify-between rounded-xl border p-1 transition duration-200 hover:shadow-lg">
+          <div>
+            <img src="https://www.jtrustbank.co.id/files/pages/1796029019-185248.jpg" alt="Pengumuman Penutupan dan Pengalihan Kegiatan Layanan Jaringan Kantor dan ATM - Medan Asia" loading="lazy" class="w-full aspect-[8/5] object-cover rounded-lg">
+            <div class="p-4">
+              <div class="flex justify-between gap-2 text-xs">
+                <span class="text-amber-600 font-medium">Informasi</span>
+                <span class="text-blue-600">26 Nov 2026</span>
+              </div>
+              <h3 class="font-bold my-3 hover:text-sky-500">Pengumuman Penutupan dan Pengalihan Kegiatan Layanan Jaringan Kantor dan ATM - Medan Asia</h3>
+            </div>
+          </div>
+          <div class="px-4 pb-4">
+            <a href="https://www.jtrustbank.co.id/informations/pengumuman-penutupan-dan-pengalihan-kegiatan-layanan-jaringan-kantor-dan-atm---medan-asia" target="_blank" rel="noopener" class="inline-block py-1 text-sm text-sky-600 transition hover:text-sky-400">Selengkapnya →</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="text-center mt-8">
+        <a href="https://www.jtrustbank.co.id/id/news" target="_blank" rel="noopener" class="inline-block px-6 py-3 rounded-full bg-[#4BAEEA] text-white text-sm transition duration-200 hover:bg-sky-600 active:scale-95">Lihat Semua Berita →</a>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="judul text-2xl sm:text-3xl font-bold text-center">Promo Merchant Kartu Debit</h2>
+      <p class="text-center mt-3 sm:mt-4 text-xs sm:text-sm max-w-3xl mx-auto">Belanja makin hemat dengan promo kartu debit persembahan dari J Trust Bank! Dapatkan diskon menarik di berbagai merchant favorit Anda</p>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-8 mt-8 sm:mt-10 lg:px-8 text-center">
+        <a href="https://www.jtrustbank.co.id/id/merchant/promo-merchant/promo-merchant-morisei-heritage-sumibi" target="_blank" rel="noopener" class="block">
+          <img src="https://www.jtrustbank.co.id/theme/Site/img/2024/merchant/morisei-heritage-sumibi/morisei-heritage-sumibi-vertical-banner.webp" alt="promo Morisei Heritage Sumibi" loading="lazy" class="w-full h-48 sm:h-60 object-cover rounded-xl transition duration-200 hover:-translate-y-1">
+          <h3 class="font-bold text-sm sm:text-base mt-3 text-[#23506b]">Morisei Heritage Sumibi</h3>
+          <p class="text-xs sm:text-sm text-slate-600">Periode 22 Okt 2026 - 6 Sep 2027</p>
+        </a>
+
+        <a href="https://www.jtrustbank.co.id/id/merchant/promo-merchant/promo-merchant-onikuto-unagi-kurofune-express" target="_blank" rel="noopener" class="block">
+          <img src="https://www.jtrustbank.co.id/theme/Site/img/2024/merchant/onikuto-unagi-kurofune-express/onikuto-unagi-kurofune-express-vertical-banner.jpg" alt="promo Onikuto x Unagi Kurofune Express" loading="lazy" class="w-full h-48 sm:h-60 object-cover rounded-xl transition duration-200 hover:-translate-y-1">
+          <h3 class="font-bold text-sm sm:text-base mt-3 text-[#23506b]">Onikuto x Unagi Kurofune Express</h3>
+          <p class="text-xs sm:text-sm text-slate-600">Periode 24 Nov 2026 - 1 Nov 2027</p>
+        </a>
+
+        <a href="https://www.jtrustbank.co.id/id/merchant/promo-merchant/promo-merchant-unagi-kurofune" target="_blank" rel="noopener" class="block">
+          <img src="https://www.jtrustbank.co.id/theme/Site/img/2024/merchant/unagi-kurofune/unagi-kurofune-vertical-banner.jpg" alt="promo Unagi Kurofune" loading="lazy" class="w-full h-48 sm:h-60 object-cover rounded-xl transition duration-200 hover:-translate-y-1">
+          <h3 class="font-bold text-sm sm:text-base mt-3 text-[#23506b]">Unagi Kurofune</h3>
+          <p class="text-xs sm:text-sm text-slate-600">Periode 19 Nov 2026 - 1 Nov 2027</p>
+        </a>
+
+        <a href="https://www.jtrustbank.co.id/id/merchant/promo-merchant/promo-merchant-tokyo-wagyu-club" target="_blank" rel="noopener" class="block">
+          <img src="https://www.jtrustbank.co.id/theme/Site/img/2024/merchant/tokyo-wagyu-club/tokyo-wagyu-club-vertical-banner.webp" alt="promo Tokyo Wagyu Club" loading="lazy" class="w-full h-48 sm:h-60 object-cover rounded-xl transition duration-200 hover:-translate-y-1">
+          <h3 class="font-bold text-sm sm:text-base mt-3 text-[#23506b]">Tokyo Wagyu Club</h3>
+          <p class="text-xs sm:text-sm text-slate-600">Periode 23 Nov 2026 - 22 Nov 2027</p>
+        </a>
+      </div>
+      <div class="text-center mt-8">
+        <a href="https://www.jtrustbank.co.id/id/merchant/promo-merchant" target="_blank" rel="noopener" class="inline-block px-6 py-3 rounded-full bg-[#4BAEEA] text-white text-sm transition duration-200 hover:bg-sky-600 active:scale-95">Lihat Promo Merchant Lainnya →</a>
+      </div>
+    </section>
+
+    <section class="grid md:grid-cols-2 gap-5 md:gap-8">
+      <article class="relative overflow-hidden rounded-2xl text-white min-h-[245px] md:min-h-[275px] flex items-end pl-5 md:pl-7 pr-3 transition duration-200 hover:-translate-y-1 hover:shadow-xl" style="background:#357ca8">
+        <div class="relative z-10 w-[53%] self-center py-6">
+          <h3 class="text-xl md:text-2xl font-bold leading-tight">Suku Bunga Pinjaman</h3>
+          <p class="mt-2 text-xs md:text-sm text-white/95 leading-relaxed">Informasi Suku Bunga Pinjaman Bank yang berlaku di setiap kantor cabang J Trust Bank.</p>
+          <a href="https://www.jtrustbank.co.id/id/credit" target="_blank" rel="noopener" class="inline-block mt-4 rounded-full bg-[#fdf176] px-5 py-2 text-xs md:text-sm font-medium text-[#1b4a6b] transition duration-200 hover:bg-yellow-300 active:scale-95">Pelajari →</a>
+        </div>
+        <img src="https://www.jtrustbank.co.id/theme/Site/img/2024/home/card-redesign/card-loan-interest-rate.webp" alt="Suku Bunga Pinjaman" class="w-[54%] max-w-none h-[225px] md:h-[255px] object-contain object-right-bottom -mr-3 pointer-events-none shrink-0">
+      </article>
+
+      <article class="relative overflow-hidden rounded-2xl text-white min-h-[245px] md:min-h-[275px] flex items-end pl-5 md:pl-7 pr-3 transition duration-200 hover:-translate-y-1 hover:shadow-xl" style="background:#06b0bb">
+        <div class="relative z-10 w-[53%] self-center py-6">
+          <h3 class="text-xl md:text-2xl font-bold leading-tight">Suku Bunga Simpanan</h3>
+          <p class="mt-2 text-xs md:text-sm text-white/95 leading-relaxed">Dapatkan informasi suku bunga berbagai produk simpanan J Trust Bank yaitu deposito (USD &amp; Rupiah), tabungan, dan giro.</p>
+          <a href="https://www.jtrustbank.co.id/id/saving" target="_blank" rel="noopener" class="inline-block mt-4 rounded-full bg-[#fdf176] px-5 py-2 text-xs md:text-sm font-medium text-[#1b4a6b] transition duration-200 hover:bg-yellow-300 active:scale-95">Pelajari →</a>
+        </div>
+        <img src="https://www.jtrustbank.co.id/theme/Site/img/2024/home/card-redesign/card-saving-interest-rate.webp" alt="Suku Bunga Simpanan" class="w-[54%] max-w-none h-[225px] md:h-[255px] object-contain object-right-bottom -mr-3 pointer-events-none shrink-0">
+      </article>
+
+      <article class="relative overflow-hidden rounded-2xl text-white min-h-[245px] md:min-h-[275px] flex items-end pl-5 md:pl-7 pr-3 transition duration-200 hover:-translate-y-1 hover:shadow-xl" style="background:#9b8ecd">
+        <div class="relative z-10 w-[53%] self-center py-6">
+          <h3 class="text-xl md:text-2xl font-bold leading-tight">Deklarasi Anti Fraud</h3>
+          <p class="mt-2 text-xs md:text-sm text-white/95 leading-relaxed">Untuk memperkuat sistem tata kelola perusahaan yang baik, J Trust Bank berkomitmen menjalankan budaya anti fraud.</p>
+          <a href="https://www.jtrustbank.co.id/id/anti-fraud" target="_blank" rel="noopener" class="inline-block mt-4 rounded-full bg-[#fdf176] px-5 py-2 text-xs md:text-sm font-medium text-[#1b4a6b] transition duration-200 hover:bg-yellow-300 active:scale-95">Pelajari →</a>
+        </div>
+        <img src="https://www.jtrustbank.co.id/theme/Site/img/2024/home/card-redesign/card-anti-fraud.webp" alt="Deklarasi Anti Fraud" class="w-[54%] max-w-none h-[225px] md:h-[255px] object-contain object-right-bottom -mr-3 pointer-events-none shrink-0">
+      </article>
+
+      <article class="relative overflow-hidden rounded-2xl text-white min-h-[245px] md:min-h-[275px] flex items-end pl-5 md:pl-7 pr-3 transition duration-200 hover:-translate-y-1 hover:shadow-xl" style="background:#4baeea">
+        <div class="relative z-10 w-[53%] self-center py-6">
+          <h3 class="text-xl md:text-2xl font-bold leading-tight">Keamanan Perbankan</h3>
+          <p class="mt-2 text-xs md:text-sm text-white/95 leading-relaxed">Dengan teknologi enkripsi terbaru, informasi keuangan Anda terlindungi selama setiap transaksi. Keamanan Anda adalah prioritas utama kami.</p>
+          <a href="https://www.jtrustbank.co.id/id/tips-for-safety-banking" target="_blank" rel="noopener" class="inline-block mt-4 rounded-full bg-[#fdf176] px-5 py-2 text-xs md:text-sm font-medium text-[#1b4a6b] transition duration-200 hover:bg-yellow-300 active:scale-95">Pelajari →</a>
+        </div>
+        <img src="https://www.jtrustbank.co.id/theme/Site/img/2024/home/card-redesign/card-banking-security.webp" alt="Keamanan Perbankan" class="w-[54%] max-w-none h-[225px] md:h-[255px] object-contain object-right-bottom -mr-3 pointer-events-none shrink-0">
+      </article>
+
+      <article class="relative overflow-hidden rounded-2xl text-white min-h-[245px] md:min-h-[275px] flex items-end pl-5 md:pl-7 pr-3 transition duration-200 hover:-translate-y-1 hover:shadow-xl" style="background:#357ca8">
+        <div class="relative z-10 w-[54%] self-center py-6">
+          <h3 class="text-xl md:text-2xl font-bold leading-tight">Suku Bunga Dasar Pinjaman</h3>
+          <p class="mt-2 text-xs md:text-sm text-white/95 leading-relaxed">Suku Bunga Dasar Kredit (SBDK) digunakan sebagai dasar penetapan suku bunga kredit yang akan dikenakan oleh Bank kepada nasabah.</p>
+          <a href="https://www.jtrustbank.co.id/id/prime_lending_rate" target="_blank" rel="noopener" class="inline-block mt-4 rounded-full bg-[#fdf176] px-5 py-2 text-xs md:text-sm font-medium text-[#1b4a6b] transition duration-200 hover:bg-yellow-300 active:scale-95">Pelajari →</a>
+        </div>
+        <img src="https://www.jtrustbank.co.id/theme/Site/img/2024/home/card-redesign/card-prime-lending-rate.webp" alt="Suku Bunga Dasar Pinjaman" class="w-[52%] max-w-none h-[220px] md:h-[250px] object-contain object-right-bottom -mr-3 pointer-events-none shrink-0">
+      </article>
+
+      <article class="relative overflow-hidden rounded-2xl text-white min-h-[245px] md:min-h-[275px] flex items-end pl-5 md:pl-7 pr-3 transition duration-200 hover:-translate-y-1 hover:shadow-xl" style="background:#06b0bb">
+        <div class="relative z-10 w-[54%] self-center py-6">
+          <h3 class="text-xl md:text-2xl font-bold leading-tight">Whistleblowing System</h3>
+          <p class="mt-2 text-xs md:text-sm text-white/95 leading-relaxed">Dukung J Trust Bank dalam mencegah dan mendeteksi fraud, pelanggaran, serta perilaku tidak etis melalui Whistleblowing System.</p>
+          <a href="https://www.jtrustbank.co.id/id/information/good-corporate-governance/whistle-blowing" target="_blank" rel="noopener" class="inline-block mt-4 rounded-full bg-[#fdf176] px-5 py-2 text-xs md:text-sm font-medium text-[#1b4a6b] transition duration-200 hover:bg-yellow-300 active:scale-95">Pelajari →</a>
+        </div>
+        <img src="https://www.jtrustbank.co.id/theme/Site/img/2024/home/card-redesign/card-whistleblowing.webp" alt="Whistleblowing System" class="w-[52%] max-w-none h-[220px] md:h-[250px] object-contain object-right-bottom -mr-3 pointer-events-none shrink-0">
+      </article>
+    </section>
+
+    <section class="relative overflow-hidden rounded-2xl bg-[#e8f3fa] min-h-[250px] md:min-h-[300px] flex items-center">
+      <img src="https://www.jtrustbank.co.id/theme/Site/img/2024/logo-jtrust.png" alt="" aria-hidden="true" class="hidden md:block absolute right-6 top-1/2 -translate-y-1/2 w-[56%] max-w-none opacity-[0.06] pointer-events-none select-none">
+      <img src="https://www.jtrustbank.co.id/theme/Site/img/2024/home/card-redesign/contact-banner-photo.webp" alt="Hubungi Kami" class="hidden md:block relative z-10 ml-auto h-[250px] md:h-[300px] w-auto max-w-[60%] object-contain object-right-bottom">
+      <div class="relative z-20 md:absolute md:inset-y-0 md:left-0 w-full md:w-[48%] flex flex-col justify-center p-6 md:pl-10 bg-gradient-to-r from-[#eef6fc] via-[#eef6fc]/95 to-transparent">
+        <h2 class="text-2xl md:text-3xl font-bold text-[#1b4a6b]">Hubungi Kami</h2>
+        <p class="mt-2.5 text-sm text-slate-700 max-w-md">Kebutuhan perbankan Anda adalah prioritas kami. Jika Anda memiliki pertanyaan, Customer Care J Trust Bank siap membantu Anda</p>
+        <a href="contact_us.html" class="inline-block w-fit mt-4 rounded-full bg-[#fdf176] px-5 py-2.5 text-sm font-medium text-[#1b4a6b] transition duration-200 hover:bg-yellow-300 active:scale-95">Tanya Kami Sekarang →</a>
+      </div>
+    </section>
+
+    <section class="grid md:grid-cols-2 gap-8 items-start">
+      <div>
+        <h2 class="judul text-2xl md:text-3xl font-bold">Nilai Kurs Hari Ini</h2>
+        <p class="mt-3 text-sm text-slate-600">Lihat nilai kurs mata uang asing hari ini disini.</p>
+        <img src="https://www.jtrustbank.co.id/theme/Site/img/2024/home/img-kurs-2026.png" alt="kurs" class="hidden md:block w-full max-w-md mx-auto mt-6 rounded-xl">
+      </div>
+      <div class="min-w-0 w-full rounded-xl border border-sky-400 overflow-hidden bg-white shadow-sm">
+        <div class="flex justify-between items-center gap-2 bg-sky-50 px-4 py-3 text-xs sm:text-sm border-b border-sky-100">
+          <b>Last Update 10 Dec 2026 | 19 : 19</b>
+          <a href="https://www.jtrustbank.co.id/id/kurs_jtrust" target="_blank" rel="noopener" class="text-sky-600 font-medium hover:underline">Selengkapnya →</a>
+        </div>
+        <div class="px-4 pb-4">
+          <div class="grid grid-cols-3 gap-2 py-3 text-xs md:text-sm">
+            <button data-k="Banknotes" class="kb on rounded border border-[#357ca8] text-[#357ca8] py-2.5 transition">Banknotes</button>
+            <button data-k="Devisa Umum" class="kb rounded border border-lime-600 text-lime-700 py-2.5 transition">Devisa Umum</button>
+            <button data-k="Cross Currency" class="kb rounded border border-[#9b8ecd] text-[#7c6bb8] py-2.5 transition">Cross Currency</button>
+          </div>
+          <table class="w-full text-right text-xs sm:text-sm" id="tb"></table>
         </div>
       </div>
     </section>
 
-    <!-- BANNER GOURMET = RINGKASAN KARIER -->
-    <section class="py-6">
-      <div class="mx-auto max-w-[1140px] px-4">
-        <div class="relative overflow-hidden rounded-xl bg-gradient-to-r from-black via-[#111] to-[#4a3600] p-8 text-white md:p-12">
-          <div class="relative z-10 md:w-3/5">
-            <h2 class="mb-2 text-lg font-semibold md:text-xl"><span class="hidden md:block">Ringkasan Karier:</span> Pengalaman yang Terus Berkembang</h2>
-            <p class="hidden text-xs text-white/90 md:block">Head Administrasi di PT Ras Khami Sukses, Juli 2023 - Agustus 2025.</p>
-          </div>
-          <div role="img" aria-label="Lencana pengalaman" class="absolute right-8 top-1/2 hidden h-32 w-32 -translate-y-1/2 items-center justify-center rounded-full border-4 border-[#d4a017] text-center text-sm font-bold text-[#d4a017] md:flex">HEAD<br>ADMIN</div>
-        </div>
+    <section class="relative overflow-hidden rounded-2xl bg-black text-white min-h-[210px] sm:min-h-[250px] flex items-center">
+      <img src="https://www.jtrustbank.co.id/theme/Site/img/2024/gourmet/gourment-choice-2026.jpg" alt="gourment choice" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-right">
+      <div class="relative z-10 w-full sm:w-2/3 p-6 sm:p-8 bg-gradient-to-r from-black via-black/90 to-transparent">
+        <h2 class="text-xl sm:text-2xl font-bold leading-snug">Gourmet Choice: Culinary Excellence Redefined</h2>
+        <p class="mt-2.5 text-xs sm:text-sm text-slate-200 max-w-md">PT Bank JTrust Indonesia Tbk (J Trust Bank) menginisiasi J Trust Gourmet Choice 2026, penghargaan bagi restoran di Tanah Air yang terus menyediakan makanan kelas dunia.</p>
       </div>
     </section>
 
-    <!-- BANNER INTEGRITAS -->
-    <section class="py-6">
-      <div class="mx-auto max-w-[1140px] px-4">
-        <p class="rounded-xl bg-gradient-to-r from-[#f1f9fe] via-[#d6edfb] to-[#7fc3ee] p-6 text-xs leading-relaxed text-[#112a52] md:min-h-[160px] md:p-10 md:pr-[45%]">Saya berkomitmen bekerja dengan teliti dan bertanggung jawab, berkomunikasi dengan baik kepada konsumen dan klien, serta terus belajar bersama tim.</p>
+    <section class="relative overflow-hidden rounded-2xl bg-[#eef6fc] min-h-[200px] sm:min-h-[250px] flex items-center">
+      <img src="https://www.jtrustbank.co.id/theme/Site/img/2024/home/banner-integritas-ojk-building.webp" alt="Integritas J Trust Bank" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-right">
+      <div class="relative z-10 w-full sm:w-3/5 lg:w-1/2 p-6 sm:p-8 lg:pl-10 bg-gradient-to-r from-[#f2f8fd] via-[#f2f8fd]/95 to-transparent text-slate-800">
+        <p class="text-xs sm:text-sm lg:text-base leading-relaxed max-w-md">
+          Dalam rangka menjaga integritas J Trust Bank, kami menyampaikan bahwa seluruh Pegawai J Trust Bank dilarang menerima suap dan/atau gratifikasi yang tidak sesuai ketentuan. Apabila terdapat pegawai J Trust Bank yang melakukan pelanggaran atas ketentuan tersebut, dapat dilaporkan melalui <b><em>whistleblowing system</em></b> J Trust Bank.
+        </p>
       </div>
     </section>
   </main>
 
-  <!-- PITA TEKS BERJALAN (RUNNING TEXT) -->
-  <div class="mt-6 overflow-hidden bg-gradient-to-r from-[#1379b8] via-[#1a9ad7] to-[#32b5ee] py-2.5 text-xs font-medium text-white">
-    <div class="animate-ticker">
-      <div class="flex shrink-0 items-center gap-8 pr-8">
-        <span>Terbuka untuk peluang kerja sama di bidang Administrasi, Pengelolaan Dokumen &amp; Multimedia</span>
-        <span>•</span>
-        <span>Berpengalaman sebagai Head Administrasi di PT Ras Khami Sukses (2023 – 2025)</span>
-        <span>•</span>
-        <span>Hubungi langsung via WhatsApp / Telepon di 083150524419 atau email 2581036@unai.edu</span>
-        <span>•</span>
-      </div>
-      <div class="flex shrink-0 items-center gap-8 pr-8" aria-hidden="true">
-        <span>Terbuka untuk peluang kerja sama di bidang Administrasi, Pengelolaan Dokumen &amp; Multimedia</span>
-        <span>•</span>
-        <span>Berpengalaman sebagai Head Administrasi di PT Ras Khami Sukses (2023 – 2025)</span>
-        <span>•</span>
-        <span>Hubungi langsung via WhatsApp / Telepon di 083150524419 atau email 2581036@unai.edu</span>
-        <span>•</span>
-      </div>
-    </div>
+  <div class="wadah-berjalan mt-14 w-full overflow-hidden bg-[#0099d8] py-2.5 text-xs sm:text-sm font-medium text-white">
+    <p class="teks-berjalan">
+      Internet Banking dan Mobile Banking J Trust Bank hadir dalam tampilan baru dan layanan yang lebih lengkap. Silahkan akses menu E-Banking untuk mendapatkan mobile banking dan internet banking J Trust Bank terbaru &nbsp; • &nbsp; Kepada Yth. Nasabah, Hati-hati penipuan melalui telepon/aplikasi Whatsapp/iklan di media sosial yang mengatasnamakan PT Bank JTrust Indonesia Tbk. atau J Trust Bank, serta menawarkan produk J Trust Bank yang selanjutnya dikenakan biaya berlangganan tiap bulan dan meminta kode one time password (OTP) atau personal identification number (PIN) nasabah. &nbsp; • &nbsp; Awas, waspada link palsu! Jangan mengakses link/tautan dengan permintaan mengisi data-data pribadi nasabah, meminta kode OTP dan PIN.
+    </p>
   </div>
 
-  <!-- FOOTER -->
-  <footer class="bg-[#2b2b2b] text-white">
-    <div class="mx-auto max-w-[1140px] px-4 py-10">
-      <p class="mb-8 flex justify-center"><img src="images/logo.png" alt="Logo Rahma Hidayanti" class="h-10 w-auto"></p>
-      <div class="grid grid-cols-2 gap-8 md:grid-cols-3 lg:grid-cols-5">
-        <nav aria-label="Footer proyek"><h2 class="mb-3 font-semibold">Proyek</h2><ul class="space-y-2 text-sm text-white/80"><li><a href="#projects" class="hover:text-white">Semua Proyek</a></li><li><a href="#portfolio" class="hover:text-white">Tugas &amp; Hasil Kerja</a></li></ul></nav>
-        <nav aria-label="Footer pengalaman"><h2 class="mb-3 font-semibold">Pengalaman</h2><ul class="space-y-2 text-sm text-white/80"><li><a href="#experience" class="hover:text-white">Jabatan</a></li><li><a href="#experience" class="hover:text-white">Tugas</a></li></ul></nav>
-        <nav aria-label="Footer tentang"><h2 class="mb-3 font-semibold">Tentang</h2><ul class="space-y-2 text-sm text-white/80"><li><a href="#about" class="hover:text-white">Profil</a></li><li><a href="#about" class="hover:text-white">Pendidikan</a></li></ul></nav>
-        <nav aria-label="Footer keahlian">
-        <h2 class="mb-3 font-semibold">Keahlian</h2>
-        <ul class="space-y-2 text-sm text-white/80">
-          <li><a href="#skills" class="hover:text-white">Teknis</a></li>
-          <li><a href="#skills" class="hover:text-white">Soft Skill</a></li>
-        </ul>
-      </nav>
-        <div><h2 class="mb-3 font-semibold">Kontak</h2><ul class="space-y-2 text-sm text-white/80"><li><a href="mailto:2581036@unai.edu" class="hover:text-white">2581036@unai.edu</a></li><li>083150524419</li><li>Samarinda, Indonesia</li></ul></div>
+  <footer class="bg-[#242424] text-white text-sm">
+    <div class="max-w-6xl mx-auto px-4 py-8">
+      <img src="https://www.jtrustbank.co.id/theme/Site/img/2024/footer-logo.png" alt="Jtrust logo" loading="lazy" class="w-52 mx-auto mb-8">
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-6 items-start md:pr-32">
+        <div class="space-y-6">
+          <div>
+            <h4 class="font-bold mb-2 text-sky-300">E-Banking</h4>
+            <ul class="space-y-1 text-xs sm:text-sm opacity-85">
+              <li><a href="https://www.jtrustbank.co.id/id/e-banking#e-banking-individual" target="_blank" rel="noopener" class="hover:text-white hover:underline">J NET</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/e-banking#e-banking-business" target="_blank" rel="noopener" class="hover:text-white hover:underline">J NET Business</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/e-banking#jMobile" target="_blank" rel="noopener" class="hover:text-white hover:underline">J MOBILE</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/e-banking#e-banking-faq" target="_blank" rel="noopener" class="hover:text-white hover:underline">FAQ E-Banking</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold mb-2 text-sky-300">Merchant</h4>
+            <ul class="space-y-1 text-xs sm:text-sm opacity-85">
+              <li><a href="https://www.jtrustbank.co.id/id/merchant/promo-merchant" target="_blank" rel="noopener" class="hover:text-white hover:underline">Promo Merchant</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/merchant/gourmet-choice" target="_blank" rel="noopener" class="hover:text-white hover:underline">Gourmet Choice</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <div>
+            <h4 class="font-bold mb-2 text-sky-300">Individu</h4>
+            <ul class="space-y-1 text-xs sm:text-sm opacity-85">
+              <li><a href="https://www.jtrustbank.co.id/id/individual/saving" target="_blank" rel="noopener" class="hover:text-white hover:underline">Simpanan</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/individual/terms-deposit" target="_blank" rel="noopener" class="hover:text-white hover:underline">Simpanan Berjangka</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/individual/giro-jtrust" target="_blank" rel="noopener" class="hover:text-white hover:underline">Giro</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/individual/financing" target="_blank" rel="noopener" class="hover:text-white hover:underline">Pinjaman</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/individual/forex" target="_blank" rel="noopener" class="hover:text-white hover:underline">Forex</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/individual/services-rates" target="_blank" rel="noopener" class="hover:text-white hover:underline">Tarif &amp; Layanan</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/kurs_jtrust" target="_blank" rel="noopener" class="hover:text-white hover:underline">Kurs J Trust</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/individual/others" target="_blank" rel="noopener" class="hover:text-white hover:underline">Lainnya</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold mb-2 text-sky-300">Berita</h4>
+            <ul class="space-y-1 text-xs sm:text-sm opacity-85">
+              <li><a href="https://www.jtrustbank.co.id/id/news" target="_blank" rel="noopener" class="hover:text-white hover:underline">Korporasi</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/news" target="_blank" rel="noopener" class="hover:text-white hover:underline">CSR</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/news" target="_blank" rel="noopener" class="hover:text-white hover:underline">Informasi</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <div>
+            <h4 class="font-bold mb-2 text-sky-300">Bisnis</h4>
+            <ul class="space-y-1 text-xs sm:text-sm opacity-85">
+              <li><a href="https://www.jtrustbank.co.id/id/business/business-saving" target="_blank" rel="noopener" class="hover:text-white hover:underline">Simpanan Bisnis</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/business/business-terms-deposit" target="_blank" rel="noopener" class="hover:text-white hover:underline">Simpanan Berjangka</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/business/business-giro-jtrust" target="_blank" rel="noopener" class="hover:text-white hover:underline">Giro</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/business/business-financing" target="_blank" rel="noopener" class="hover:text-white hover:underline">Pinjaman Bisnis</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/business/business-employee-benefit-program" target="_blank" rel="noopener" class="hover:text-white hover:underline">Program Manfaat Karyawan</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/business/business-cash-management" target="_blank" rel="noopener" class="hover:text-white hover:underline">Cash Management</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/business/business-trade-and-transaction" target="_blank" rel="noopener" class="hover:text-white hover:underline">Trade Finance</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/business/business-forex" target="_blank" rel="noopener" class="hover:text-white hover:underline">Forex</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/business/business-others" target="_blank" rel="noopener" class="hover:text-white hover:underline">Lainnya</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold mb-2 text-sky-300">Prioritas</h4>
+            <ul class="space-y-1 text-xs sm:text-sm opacity-85">
+              <li><a href="https://www.jtrustbank.co.id/id/priority/priority-services" target="_blank" rel="noopener" class="hover:text-white hover:underline">Layanan</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/priority/bancassurance" target="_blank" rel="noopener" class="hover:text-white hover:underline">Bancassurance</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/priority/priority-forex" target="_blank" rel="noopener" class="hover:text-white hover:underline">Forex</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <div class="rounded-xl bg-white/5 border border-white/10 p-3.5">
+            <h4 class="font-bold mb-2 text-[#fdf176]">Halaman Proyek</h4>
+            <ul class="space-y-1 text-xs sm:text-sm opacity-90">
+              <li><a href="index.html" class="hover:text-[#fdf176] hover:underline">Home</a></li>
+              <li><a href="biodata.html" class="hover:text-[#fdf176] hover:underline">Biodata</a></li>
+              <li><a href="contact_us.html" class="hover:text-[#fdf176] hover:underline">Contact Us</a></li>
+              <li><a href="posts.html" class="hover:text-[#fdf176] hover:underline">Posts</a></li>
+              <li><a href="freepage.html" class="hover:text-[#fdf176] hover:underline">Free Page</a></li>
+              <li><a href="https://fti.unai.edu" target="_blank" rel="noopener" class="hover:text-[#fdf176] hover:underline">FTI UNAI ↗</a></li>
+              <li><a href="https://unai.edu" target="_blank" rel="noopener" class="hover:text-[#fdf176] hover:underline">Website UNAI ↗</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold mb-2 text-sky-300">Tentang J Trust</h4>
+            <ul class="space-y-1 text-xs sm:text-sm opacity-85">
+              <li><a href="https://www.jtrustbank.co.id/id/contacts#ourLocation" target="_blank" rel="noopener" class="hover:text-white hover:underline">Lokasi</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/information/good-corporate-governance" target="_blank" rel="noopener" class="hover:text-white hover:underline">Tata Kelola Perusahaan</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/information/corporate-information" target="_blank" rel="noopener" class="hover:text-white hover:underline">Informasi Perusahaan</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/information/investor-support" target="_blank" rel="noopener" class="hover:text-white hover:underline">Hubungan Investor</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/information/about-j-trust-group" target="_blank" rel="noopener" class="hover:text-white hover:underline">Tentang J Trust Group</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/about-jtrust/sustainability" target="_blank" rel="noopener" class="hover:text-white hover:underline">Keberlanjutan</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/about-jtrust/award" target="_blank" rel="noopener" class="hover:text-white hover:underline">Penghargaan</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold mb-2 text-sky-300">Lainnya</h4>
+            <ul class="space-y-1 text-xs sm:text-sm opacity-85">
+              <li><a href="https://www.jtrustbank.co.id/id/contacts" target="_blank" rel="noopener" class="hover:text-white hover:underline">Hubungi Kami</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/promotions" target="_blank" rel="noopener" class="hover:text-white hover:underline">Promosi</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/anti-fraud" target="_blank" rel="noopener" class="hover:text-white hover:underline">Deklarasi Anti Fraud</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/tips-for-safety-banking" target="_blank" rel="noopener" class="hover:text-white hover:underline">Keamanan Perbankan</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/pengaduan-ojk" target="_blank" rel="noopener" class="hover:text-white hover:underline">Pengaduan Nasabah</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/information/good-corporate-governance/whistle-blowing" target="_blank" rel="noopener" class="hover:text-white hover:underline">Whistleblowing System</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/prime_lending_rate" target="_blank" rel="noopener" class="hover:text-white hover:underline">Suku Bunga Dasar Pinjaman</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/credit" target="_blank" rel="noopener" class="hover:text-white hover:underline">Suku Bunga Pinjaman</a></li>
+              <li><a href="https://www.jtrustbank.co.id/id/saving" target="_blank" rel="noopener" class="hover:text-white hover:underline">Suku Bunga Simpanan</a></li>
+            </ul>
+          </div>
+        </div>
       </div>
-      <p class="mt-8 border-t border-white/20 pt-5 text-xs text-white/80">© 2026 Rahma Hidayanti. Seluruh hak cipta dilindungi.</p>
-      <ul class="mt-4 flex gap-3">
-        <li><a href="#" aria-label="Facebook" class="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-xs font-semibold hover:bg-white/30">FB</a></li>
-        <li><a href="#" aria-label="Instagram" class="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-xs font-semibold hover:bg-white/30">IG</a></li>
-        <li><a href="#" aria-label="LinkedIn" class="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-xs font-semibold hover:bg-white/30">IN</a></li>
-        <li><a href="#" aria-label="YouTube" class="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-xs font-semibold hover:bg-white/30">YT</a></li>
-      </ul>
+
+      <p class="mt-8 text-xs opacity-85">Copyright © 2026 PT Bank JTrust Indonesia Tbk berizin dan diawasi oleh Otoritas Jasa Keuangan (Otoritas Jasa Keuangan) dan Bank Indonesia, dan anggota Lembaga Penjamin Simpanan (LPS).</p>
+
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-6 pt-4 border-t border-white/15">
+        <div class="flex justify-center gap-4">
+          <a href="https://www.facebook.com/JTrustBankID" target="_blank" rel="noopener">
+            <img src="https://www.jtrustbank.co.id/theme/Site/img/2024/icon/sosmed-fb.svg" alt="Jtrust Facebook" loading="lazy" class="w-8 h-8">
+          </a>
+          <a href="https://www.instagram.com/jtrustbank/" target="_blank" rel="noopener">
+            <img src="https://www.jtrustbank.co.id/theme/Site/img/2024/icon/sosmed-ig.svg" alt="Jtrust Intagram" loading="lazy" class="w-8 h-8">
+          </a>
+          <a href="https://id.linkedin.com/company/bank-jtrust-indonesia?trk=public_profile_topcard_current_company" target="_blank" rel="noopener">
+            <img src="https://www.jtrustbank.co.id/theme/Site/img/2024/icon/sosmed-in.svg" alt="Jtrust linked in" loading="lazy" class="w-8 h-8">
+          </a>
+          <a href="https://www.youtube.com/channel/UC9ms_E48zUIKGh-uWrx4q0g" target="_blank" rel="noopener">
+            <img src="https://www.jtrustbank.co.id/theme/Site/img/2024/icon/sosmed-yt.svg" alt="Jtrust Youtube" loading="lazy" class="w-8 h-8">
+          </a>
+        </div>
+        <img src="https://www.jtrustbank.co.id/theme/Site/img/2024/logo-jtrust-call.png" alt="Jtrust Call" loading="lazy" class="w-36 sm:mr-36">
+      </div>
+
+      <p class="mt-4 text-xs opacity-70">Proyek tugas kuliah, bukan situs resmi. Desain dan gambar milik PT Bank JTrust Indonesia Tbk.</p>
     </div>
   </footer>
 
-  <!-- Maskot melayang + cookie -->
-  <a href="#contact" aria-label="Hubungi saya" class="fixed bottom-16 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#1a9ad7] bg-white text-2xl shadow-lg hover:bg-[#e6f4fc]">💬</a>
-  <div id="cookie" class="fixed inset-x-0 bottom-0 z-50 flex items-center justify-center gap-4 bg-gray-200 p-2 text-[11px] text-gray-700">
-    <span>Situs ini menggunakan cookie untuk meningkatkan pengalaman Anda.</span>
-    <button id="cookieOk" class="rounded bg-[#1a9ad7] px-3 py-1 font-semibold text-white">Accept</button>
+  <div id="fl">
+    <a href="https://www.jtrustbank.co.id/id/pengaduan-ojk" target="_blank" rel="noopener" class="fixed z-30 right-0 bottom-16 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2 rounded-l-xl border border-sky-300 bg-sky-50 shadow-lg p-3 text-center text-xs lg:text-sm lg:w-36 transition hover:bg-sky-100">
+      <span class="block text-2xl lg:text-4xl">🛡️</span>Pelaporan<br>Penipuan Online<span class="block">→</span>
+    </a>
+    <div id="maskot" class="hidden lg:block fixed z-30 right-3 bottom-12">
+      <button id="tutup" aria-label="Tutup" class="absolute right-0 top-0 w-6 h-6 rounded-full bg-red-600 text-white transition hover:bg-red-700 active:scale-95">×</button>
+      <a href="https://www.jtrustbank.co.id/id/information/mascot" target="_blank" rel="noopener">
+        <img src="https://www.jtrustbank.co.id/theme/Site/img/2024/about/mascot/id/floating.png" alt="Jtrust Mascot" loading="lazy" class="w-36">
+      </a>
+    </div>
   </div>
 
-  <!-- Skrip kecil: slider, filter tab, tab tabel, cookie -->
+  <div id="cookieBar" class="fixed bottom-0 inset-x-0 z-40 bg-slate-200/95 border-t border-slate-300 px-4 py-2.5 text-xs text-slate-800">
+    <div class="max-w-[1140px] mx-auto flex items-center justify-between gap-4">
+      <p>This site uses cookies to improve your experience. By continuing to use this site, you agree to our use of cookies.</p>
+      <button id="acceptCookie" type="button" class="shrink-0 rounded bg-blue-600 px-4 py-1.5 text-xs font-medium text-white transition hover:bg-blue-700">Accept</button>
+    </div>
+  </div>
+
   <script>
-    const track = document.getElementById('track'), dots = document.getElementById('dots');
-    const n = track.children.length; let i = 0, t;
-    for (let k = 0; k < n; k++) {
-      const b = document.createElement('button');
-      b.setAttribute('aria-label', 'Slide ' + (k + 1));
-      b.onclick = () => { go(k); auto(); };
-      dots.appendChild(b);
-    }
-    function go(x) {
-      i = (x + n) % n;
-      track.style.transform = 'translateX(-' + i * 100 + '%)';
-      [...dots.children].forEach((d, k) => d.className = 'h-2.5 rounded-full transition-all ' + (k === i ? 'w-7 bg-white' : 'w-2.5 bg-white/60'));
-    }
-    function auto() { clearInterval(t); t = setInterval(() => go(i + 1), 4000); }
-    document.getElementById('prev').onclick = () => { go(i - 1); auto(); };
-    document.getElementById('next').onclick = () => { go(i + 1); auto(); };
-    go(0); auto();
+    const $ = id => document.getElementById(id);
+    const all = s => document.querySelectorAll(s);
 
-    function press(btns, act) { btns.forEach(b => b.setAttribute('aria-pressed', b === act)); }
-    const nb = [...document.querySelectorAll('#newsTabs button')];
-    nb.forEach(b => b.onclick = () => {
-      press(nb, b);
-      document.querySelectorAll('#newsGrid > li').forEach(li => li.classList.toggle('hidden', b.dataset.f !== 'all' && li.dataset.cat !== b.dataset.f));
+    $('mb').onclick = () => $('nv').classList.toggle('hidden');
+
+    const slides = [
+      {
+        src: 'https://www.jtrustbank.co.id/theme/Site/img/2024/banner/unagi-kurofune-main-banner.jpg',
+        alt: 'Unagi Kurofune'
+      },
+      {
+        src: 'https://www.jtrustbank.co.id/theme/Site/img/2024/banner/onikuto-unagi-kurofune-express-homepage-banner.jpg',
+        alt: 'Onikuto x Unagi Kurofune Express'
+      },
+      {
+        src: 'https://www.jtrustbank.co.id/theme/Site/img/2024/banner/luxury-lifestyle-homepage-banner.jpg',
+        alt: 'J Trust Luxury Lifestyle'
+      },
+      {
+        src: 'https://www.jtrustbank.co.id/theme/Site/img/2024/banner/save-my-swing-homepage-banner.jpg',
+        alt: 'J Trust Save My Swing'
+      },
+      {
+        src: 'https://www.jtrustbank.co.id/theme/Site/img/2024/banner/01072026-giro-prime.jpg',
+        alt: 'Program Giro Prime Jtrust Bank'
+      }
+    ];
+
+    let n = 0;
+    const renderSlide = idx => {
+      n = (idx + slides.length) % slides.length;
+      $('hero').src = slides[n].src;
+      $('hero').alt = slides[n].alt;
+      all('.dot').forEach((d, i) => {
+        d.classList.toggle('w-6', i === n);
+        d.classList.toggle('w-2.5', i !== n);
+        d.classList.toggle('bg-[#4BAEEA]', i === n);
+        d.classList.toggle('bg-slate-300', i !== n);
+      });
+    };
+
+    all('.dot').forEach(d => {
+      d.onclick = () => renderSlide(Number(d.dataset.idx));
     });
-    const sb = [...document.querySelectorAll('#skTabs button')];
-    sb.forEach(b => b.onclick = () => { press(sb, b); ['p1','p2','p3'].forEach(id => document.getElementById(id).classList.toggle('hidden', id !== b.dataset.p)); });
+    setInterval(() => renderSlide(n + 1), 3500);
 
-    document.getElementById('cookieOk').onclick = () => document.getElementById('cookie').classList.add('hidden');
+    $('next').onclick = () => $('mu').append($('mu').firstElementChild);
+    $('prev').onclick = () => $('mu').prepend($('mu').lastElementChild);
+
+    all('.tab').forEach(b => {
+      b.onclick = () => {
+        all('.tab').forEach(x => {
+          const aktif = x === b;
+          x.classList.toggle('text-sky-500', aktif);
+          x.classList.toggle('border-sky-400', aktif);
+          x.classList.toggle('font-medium', aktif);
+          x.classList.toggle('border-slate-100', !aktif);
+        });
+        all('.kartu').forEach(k => {
+          k.hidden = b.dataset.t !== 'all' && k.dataset.c !== b.dataset.t;
+        });
+      };
+    });
+
+    const K = {
+      Banknotes: 'USD 18,305.00 18,435.00|SGD 14,161.25 14,292.99|JPY 111.78 115.52|EUR 19,891.33 20,076.50|AUD 12,047.50 12,156.82|KRW 12.87 14.77',
+      'Devisa Umum': 'USD 18,330.00 18,410.00|SGD 14,190.60 14,273.64|JPY 113.74 114.76|EUR 19,943.54 20,044.29|AUD 12,058.97 12,145.35|KRW 13.39 14.45',
+      'Cross Currency': 'AUDUSD - -|EURUSD - -|USDJPY - -|USDSGD - -'
+    };
+
+    const kurs = k => {
+      $('tb').innerHTML = '<tr><th class="text-left py-2">CCY</th><th class="py-2">Beli</th><th class="py-2">Jual</th></tr>' +
+        K[k].split('|').map(r =>
+          '<tr class="border-t">' +
+          r.split(' ').map((v, i) => '<td class="py-2.5' + (i ? '' : ' text-left') + '">' + v + '</td>').join('') +
+          '</tr>'
+        ).join('');
+    };
+
+    all('.kb').forEach(b => {
+      b.onclick = () => {
+        all('.kb').forEach(x => x.classList.toggle('on', x === b));
+        kurs(b.dataset.k);
+      };
+    });
+    kurs('Banknotes');
+
+    $('tutup').onclick = () => $('maskot').remove();
+    $('acceptCookie').onclick = () => $('cookieBar').remove();
   </script>
 </body>
+
 </html>
+```[file-tag: code-generated-file-076b9447-c111-4edd-8231-67542cf39b66]
+

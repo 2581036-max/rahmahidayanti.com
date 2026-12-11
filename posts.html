@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Posts | Perbankan Berkualitas dan Tepercaya di Indonesia | J Trust Bank</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Red Hat Display', Arial, Helvetica, sans-serif;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    .judul {
+      background: linear-gradient(90deg, #0b7fc4, #3cc8f0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-white text-slate-800 overflow-x-hidden min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-100">
+    <div class="max-w-[1140px] mx-auto px-4">
+      <div class="flex items-center justify-between py-3 border-b border-slate-200">
+        <a href="index.html">
+          <img src="https://www.jtrustbank.co.id/theme/Site/img/2024/logo-jtrust.png" alt="logo jtrust" class="h-8 sm:h-9">
+        </a>
+        <div class="hidden lg:flex items-center gap-4 text-sm">
+          <a href="https://www.jtrustbank.co.id/id/information/good-corporate-governance/whistle-blowing" target="_blank" rel="noopener" class="rounded-full border border-sky-200 bg-sky-50 px-5 py-2.5 transition duration-200 hover:bg-sky-100 active:scale-95">📢 Lapor Whistleblowing</a>
+          <a href="https://www.jtrustbank.co.id/id/contacts#ourLocation" target="_blank" rel="noopener" class="border-l pl-4 transition duration-200 hover:text-sky-600">📍 Kantor Cabang &amp; ATM</a>
+          <span class="text-sky-600 font-medium">🌐 ID ⌄</span>
+        </div>
+        <button id="mb" class="lg:hidden p-2.5 text-2xl transition duration-200 hover:text-sky-600 active:scale-95" aria-label="Menu">☰</button>
+      </div>
+    </div>
+
+    <nav id="nv" aria-label="Navigasi Utama Proyek" class="bg-sky-50 text-xs sm:text-sm border-t border-sky-100">
+      <div class="max-w-[1140px] mx-auto px-4 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+          <a href="index.html" class="transition hover:text-sky-500">Home</a>
+          <a href="biodata.html" class="transition hover:text-sky-500">Biodata</a>
+          <a href="contact_us.html" class="transition hover:text-sky-500">Contact Us</a>
+          <a href="posts.html" class="font-bold text-sky-600 transition hover:text-sky-500">Posts</a>
+          <a href="freepage.html" class="transition hover:text-sky-500">Free Page</a>
+        </div>
+        <div class="flex items-center gap-4 text-xs text-slate-600">
+          <a href="https://fti.unai.edu" target="_blank" rel="noopener" class="underline transition hover:text-sky-600">FTI UNAI</a>
+          <a href="https://unai.edu" target="_blank" rel="noopener" class="underline transition hover:text-sky-600">Website UNAI</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-[1140px] w-full mx-auto px-4 py-10 sm:py-12 space-y-8 flex-1">
+    <section class="text-center max-w-2xl mx-auto">
+      <h1 class="judul text-2xl sm:text-3xl font-bold">JSONPlaceholder Post Fetcher</h1>
+      <p class="mt-2 text-xs sm:text-sm text-slate-600">Mengambil data post dari API eksternal berdasarkan dua digit terakhir NIM (contoh: akhiran 07 → Post 7, akhiran 00 → Post 100).</p>
+      <p class="mt-2 text-xs font-medium text-slate-700">Mahasiswa: <span class="font-semibold text-[#14274F]">Rahma Hidayanti</span> • NIM: <span class="font-semibold text-[#14274F]">2581036</span> (Post #36)</p>
+    </section>
+
+    <section class="max-w-3xl mx-auto rounded-2xl border border-slate-200 bg-sky-50/70 p-4 sm:p-6">
+      <form id="nimForm" class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
+        <div class="flex-1">
+          <label for="nimInput" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">NIM Mahasiswa (untuk menentukan Post ID)</label>
+          <input id="nimInput" type="text" value="2581036" aria-label="NIM Mahasiswa Rahma Hidayanti" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-800 transition duration-150 focus:outline-none focus:border-sky-500 focus:ring-4 focus:ring-sky-100">
+        </div>
+        <button type="submit" class="rounded-full bg-[#4BAEEA] px-6 py-2.5 text-sm font-medium text-white transition duration-200 hover:bg-sky-600 active:scale-95">Muat Post</button>
+      </form>
+      <p id="endpointInfo" class="mt-3 text-xs text-slate-600 break-all"></p>
+    </section>
+
+    <section class="max-w-3xl mx-auto">
+      <div id="statusBox" class="rounded-2xl border border-sky-200 bg-sky-50 p-6 text-sm text-sky-800">
+        Memuat data post untuk Rahma Hidayanti (NIM 2581036)...
+      </div>
+
+      <article id="postCard" class="hidden rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm transition duration-200 hover:shadow-md">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <span class="rounded-full bg-sky-100 px-3.5 py-1 text-xs font-bold text-[#1b4a6b]">Post ID: <span id="postId">-</span></span>
+          <span id="userIdBadge" class="text-xs text-slate-500">User ID: -</span>
+        </div>
+        <h2 id="postTitle" class="mt-5 text-xl sm:text-2xl font-bold text-[#14274F] leading-snug"></h2>
+        <p id="postBody" class="mt-4 text-sm sm:text-base leading-relaxed text-slate-700 whitespace-pre-line"></p>
+        <p class="mt-5 pt-3 border-t border-slate-100 text-xs text-slate-500">Diambil berdasarkan NIM: <span id="nimDisplay" class="font-medium text-slate-700">2581036</span> — Rahma Hidayanti</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="bg-[#14274F] text-white text-sm">
+    <div class="max-w-6xl mx-auto p-6">
+      <img src="https://www.jtrustbank.co.id/theme/Site/img/2024/footer-logo.png" alt="Jtrust logo" loading="lazy" class="w-56 mx-auto mb-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div>
+          <h4 class="font-bold mb-2">E-Banking</h4>
+          <p class="py-1 opacity-80">J NET</p>
+          <p class="py-1 opacity-80">J NET Business</p>
+          <p class="py-1 opacity-80">J MOBILE</p>
+          <p class="py-1 opacity-80">FAQ E-Banking</p>
+        </div>
+        <div>
+          <h4 class="font-bold mb-2">Individu</h4>
+          <p class="py-1 opacity-80">Simpanan</p>
+          <p class="py-1 opacity-80">Simpanan Berjangka</p>
+          <p class="py-1 opacity-80">Pinjaman</p>
+          <p class="py-1 opacity-80">Kurs J Trust</p>
+        </div>
+        <div>
+          <h4 class="font-bold mb-2">Bisnis</h4>
+          <p class="py-1 opacity-80">Simpanan Bisnis</p>
+          <p class="py-1 opacity-80">Pinjaman Bisnis</p>
+          <p class="py-1 opacity-80">Cash Management</p>
+          <p class="py-1 opacity-80">Trade Finance</p>
+        </div>
+        <div>
+          <h4 class="font-bold mb-2">Tentang J Trust</h4>
+          <p class="py-1 opacity-80">Lokasi</p>
+          <p class="py-1 opacity-80">Tata Kelola Perusahaan</p>
+          <p class="py-1 opacity-80">Hubungi Kami</p>
+          <p class="py-1 opacity-80">Whistleblowing System</p>
+        </div>
+      </div>
+      <p class="mt-6 text-xs">Copyright © 2026 PT Bank JTrust Indonesia Tbk berizin dan diawasi oleh Otoritas Jasa Keuangan (Otoritas Jasa Keuangan) dan Bank Indonesia, dan anggota Lembaga Penjamin Simpanan (LPS).</p>
+      <p class="mt-4 border-t border-white/20 pt-4 text-xs opacity-75">Proyek tugas kuliah oleh Rahma Hidayanti (NIM 2581036), bukan situs resmi. Desain dan gambar milik PT Bank JTrust Indonesia Tbk.</p>
+    </div>
+  </footer>
+
+  <script>
+    const mb = document.getElementById('mb');
+    const nv = document.getElementById('nv');
+    if (mb && nv) {
+      mb.onclick = () => nv.classList.toggle('hidden');
+    }
+
+    const DEFAULT_NIM = '2581036';
+    const nimForm = document.getElementById('nimForm');
+    const nimInput = document.getElementById('nimInput');
+    const endpointInfo = document.getElementById('endpointInfo');
+    const statusBox = document.getElementById('statusBox');
+    const postCard = document.getElementById('postCard');
+    const nimDisplay = document.getElementById('nimDisplay');
+
+    function resolvePostId(rawNim) {
+      const digitsOnly = (rawNim || '').replace(/\D/g, '');
+      if (digitsOnly.length < 2) return null;
+      const lastTwo = digitsOnly.slice(-2);
+      if (lastTwo === '00') return 100;
+      const parsed = parseInt(lastTwo, 10);
+      return Number.isNaN(parsed) || parsed < 1 || parsed > 99 ? null : parsed;
+    }
+
+    function setStatus(type, message) {
+      postCard.classList.add('hidden');
+      statusBox.classList.remove('hidden', 'border-sky-200', 'bg-sky-50', 'text-sky-800', 'border-red-300', 'bg-red-50', 'text-red-800');
+      if (type === 'error') {
+        statusBox.classList.add('border-red-300', 'bg-red-50', 'text-red-800');
+      } else {
+        statusBox.classList.add('border-sky-200', 'bg-sky-50', 'text-sky-800');
+      }
+      statusBox.textContent = message;
+    }
+
+    async function loadPostByNim(nimValue) {
+      const postId = resolvePostId(nimValue);
+      if (!postId) {
+        endpointInfo.textContent = 'Endpoint: -';
+        setStatus('error', 'NIM tidak valid atau kurang dari 2 digit angka. Masukkan NIM yang memiliki minimal 2 digit.');
+        return;
+      }
+
+      const url = `https://jsonplaceholder.typicode.com/posts/${postId}`;
+      endpointInfo.textContent = `Post ID terpilih: ${postId} | Endpoint: ${url}`;
+      setStatus('loading', `Sedang memuat post #${postId} dari server...`);
+
+      try {
+        const res = await fetch(url);
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const data = await res.json();
+        if (!data || !data.id || !data.title || !data.body) {
+          throw new Error('Data post tidak ditemukan atau kosong.');
+        }
+
+        document.getElementById('postId').textContent = data.id;
+        document.getElementById('userIdBadge').textContent = `User ID: ${data.userId ?? '-'}`;
+        document.getElementById('postTitle').textContent = data.title;
+        document.getElementById('postBody').textContent = data.body;
+        if (nimDisplay) {
+          nimDisplay.textContent = (nimValue || '').trim() || DEFAULT_NIM;
+        }
+
+        statusBox.classList.add('hidden');
+        postCard.classList.remove('hidden');
+      } catch (err) {
+        setStatus('error', `Gagal memuat data post (${err.message}). Silakan periksa koneksi atau coba lagi.`);
+      }
+    }
+
+    nimForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      loadPostByNim(nimInput.value);
+    });
+
+    nimInput.value = DEFAULT_NIM;
+    loadPostByNim(DEFAULT_NIM);
+  </script>
+</body>
+
+</html>
+```[file-tag: code-generated-file-f4937ad5-2324-4cd2-bc0d-c8e51c2c857e]
